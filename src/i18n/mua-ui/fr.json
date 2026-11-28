@@ -451,5 +451,8 @@
     "historyReceived": "Reçu",
     "attachmentsLabel": "Pièces jointes",
     "attachmentsCountSize": "{{count}} · {{size}}",
-    "me": "Moi"
+    "me": "Moi",
+    "approvalLocked": "En approbation",
+    "approvalSendFailed": "Non envoyé à l'approbation",
+    "approvalLockedHint": "Ce courriel est joint à une approbation : il ne peut être ni modifié ni envoyé avant la fin de l'approbation. Il sera envoyé tel quel une fois approuvé."
 }

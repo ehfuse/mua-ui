@@ -451,5 +451,8 @@
     "historyReceived": "Đã nhận",
     "attachmentsLabel": "Đính kèm",
     "attachmentsCountSize": "{{count}} tệp · {{size}}",
-    "me": "Tôi"
+    "me": "Tôi",
+    "approvalLocked": "Đang phê duyệt",
+    "approvalSendFailed": "Không gửi được khi phê duyệt",
+    "approvalLockedHint": "Thư này được đính kèm vào phê duyệt nên không thể sửa hay gửi cho đến khi phê duyệt kết thúc. Khi được duyệt, thư sẽ được gửi nguyên trạng."
 }

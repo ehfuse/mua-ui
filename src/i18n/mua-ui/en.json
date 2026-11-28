@@ -451,5 +451,8 @@
     "historyReceived": "Received",
     "attachmentsLabel": "Files",
     "attachmentsCountSize": "{{count}} · {{size}}",
-    "me": "Me"
+    "me": "Me",
+    "approvalLocked": "In approval",
+    "approvalSendFailed": "Not sent on approval",
+    "approvalLockedHint": "This mail is attached to an approval, so it can't be edited or sent until the approval is finished. It will be sent as is once approved."
 }

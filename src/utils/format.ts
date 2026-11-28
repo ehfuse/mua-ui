@@ -55,6 +55,13 @@ export function sendStateColor(state: string | null | undefined): string {
     return state === "sending" ? "#64748b" : "#dc2626";
 }
 
+/** 결재에 실린 임시보관 메일의 상태 글자 — 결재 중이면 잠겨 있다(서버가 고치기 · 보내기를 막는다). 승인되면 보낸편지함으로 간다. */
+export function approvalStateLabel(state: string | null | undefined): string {
+    if (state === "approving") return t("approvalLocked");
+    if (state === "failed") return t("approvalSendFailed");
+    return "";
+}
+
 /** 예약 메일의 제목 머리 — "[예약 10월 12일 09:00] ". 예약이 아니면 빈 문자열. */
 export function scheduledPrefix(sendAt: string | null | undefined): string {
     const date = parseMailDate(sendAt);

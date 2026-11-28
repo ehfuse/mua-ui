@@ -104,6 +104,7 @@ export interface MailMessageListItem {
     size: number; // 크기
     send_at?: string | null; // 예약 발송 시각(UTC) — 임시보관함의 예약 메일에만 있다
     send_state?: string | null; // 뒤에서 보내는 메일의 상태(보낸편지함) — sending(보내는 중) · failed(발송 실패) · partial(일부 실패). 다 보냈으면 비어 있다
+    approval_state?: string | null; // 결재에 실린 임시보관 메일 — approving(결재 중, 고치기 · 보내기 잠김) · failed(승인 때 못 보냄). 결재와 상관없으면 비어 있다
     // 번역본 보기 상태일 때의 번역 제목(목록 응답 — 서버가 translation_shown 일 때만 채운다). null/없음이면 원문 제목.
     translated_subject?: string | null;
     label_seqs?: number[]; // 내가 단 색상 라벨(mail_label seq) — 라벨을 켠 앱의 서버만 싣는다

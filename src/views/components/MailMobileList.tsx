@@ -18,7 +18,7 @@ import { mfs } from "../../internal/mobileFontScale";
 import { MobileChip, MobileListLoadingSpinner, MobilePlainList } from "../../internal/mobileParts";
 import type { MailLabel, MailMessageListItem } from "../../models/types";
 import { MailLabelChips } from "./MailLabels";
-import { formatCounterpart, formatMailListDate, scheduledPrefix, sendStateColor, sendStateLabel } from "../../utils/format";
+import { formatCounterpart, formatMailListDate, approvalStateLabel, scheduledPrefix, sendStateColor, sendStateLabel } from "../../utils/format";
 
 interface MailMobileListProps {
     rows: MailMessageListItem[]; // 목록(누적 페이지)
@@ -239,6 +239,12 @@ export function MailMobileRow({
                         {sendStateLabel(row.send_state) ? (
                             <Box component="span" sx={{ color: sendStateColor(row.send_state), fontWeight: 700, mr: 0.75 }}>
                                 {sendStateLabel(row.send_state)}
+                            </Box>
+                        ) : null}
+                        {/* 결재에 실린 임시보관 메일 — 결재 중(잠김) · 승인 때 못 보냄. 글자 · 색은 바로 위 보내기 상태와 같다. */}
+                        {approvalStateLabel(row.approval_state) ? (
+                            <Box component="span" sx={{ color: sendStateColor(row.approval_state === "approving" ? "sending" : "failed"), fontWeight: 700, mr: 0.75 }}>
+                                {approvalStateLabel(row.approval_state)}
                             </Box>
                         ) : null}
                         {row.translated_subject || row.subject || t("noSubject")}

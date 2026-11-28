@@ -451,5 +451,8 @@
     "historyReceived": "Empfangen",
     "attachmentsLabel": "Anhänge",
     "attachmentsCountSize": "{{count}} · {{size}}",
-    "me": "Ich"
+    "me": "Ich",
+    "approvalLocked": "In Genehmigung",
+    "approvalSendFailed": "Bei Genehmigung nicht gesendet",
+    "approvalLockedHint": "Diese E-Mail ist einer Genehmigung beigefügt und kann bis zum Abschluss nicht bearbeitet oder gesendet werden. Nach der Genehmigung wird sie unverändert gesendet."
 }

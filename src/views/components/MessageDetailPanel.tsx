@@ -66,7 +66,7 @@ import type {
     MailAccount,
     MailAddress,
 } from "../../models/types";
-import { formatAddressLabel, formatAddressList, formatBytes, formatMailFullDate, formatMailListDate, sendStateColor, sendStateLabel } from "../../utils/format";
+import { formatAddressLabel, formatAddressList, formatBytes, formatMailFullDate, formatMailListDate, approvalStateLabel, sendStateColor, sendStateLabel } from "../../utils/format";
 import { MailBodyFrame } from "./MailBodyFrame";
 import { useGlobalFormaState } from "@ehfuse/forma";
 import { MAIL_STATE_ID } from "../../controllers/mailController";
@@ -1094,10 +1094,17 @@ export function MessageDetailPanel(props: MessageDetailPanelProps) {
                                 </Typography>
                             </>
                         ) : null}
+                        {/* 결재에 실린 임시보관 메일 — 결재가 끝날 때까지 잠긴다(서버가 고치기 · 보내기를 막는다). */}
+                        {detail.approval_state === "approving" ? (
+                            <>
+                                <Typography sx={{ fontSize: "15px", lineHeight: "26px", color: "#475569" }}>{approvalStateLabel(detail.approval_state)}</Typography>
+                                <Typography sx={{ fontSize: "15px", lineHeight: "26px", color: sendStateColor("sending") }}>{t("approvalLockedHint")}</Typography>
+                            </>
+                        ) : null}
                         {detail.send_error && sendState !== "sending" ? (
                             <>
                                 <Typography sx={{ fontSize: "15px", lineHeight: "26px", color: "#475569" }}>
-                                    {sendStateLabel(sendState) || t("scheduleFailed")}
+                                    {sendStateLabel(sendState) || approvalStateLabel(detail.approval_state) || t("scheduleFailed")}
                                 </Typography>
                                 <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1, flexWrap: "wrap", minWidth: 0 }}>
                                     <Typography sx={{ fontSize: "15px", lineHeight: "26px", color: "#dc2626", wordBreak: "break-all", minWidth: 0 }}>

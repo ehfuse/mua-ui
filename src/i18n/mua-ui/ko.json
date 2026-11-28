@@ -451,5 +451,8 @@
     "historyReceived": "받음",
     "attachmentsLabel": "첨부",
     "attachmentsCountSize": "{{count}}개 · {{size}}",
-    "me": "나"
+    "me": "나",
+    "approvalLocked": "결재 중",
+    "approvalSendFailed": "승인 때 못 보냄",
+    "approvalLockedHint": "결재에 실린 메일이라 결재가 끝날 때까지 고치거나 보낼 수 없습니다. 승인되면 이대로 보냅니다."
 }

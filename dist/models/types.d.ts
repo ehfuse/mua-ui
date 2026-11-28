@@ -97,6 +97,7 @@ export interface MailMessageListItem {
     size: number;
     send_at?: string | null;
     send_state?: string | null;
+    approval_state?: string | null;
     translated_subject?: string | null;
     label_seqs?: number[];
     thread_key?: string | null;

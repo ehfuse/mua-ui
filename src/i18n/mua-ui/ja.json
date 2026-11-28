@@ -451,5 +451,8 @@
     "historyReceived": "受信",
     "attachmentsLabel": "添付",
     "attachmentsCountSize": "{{count}}件 · {{size}}",
-    "me": "自分"
+    "me": "自分",
+    "approvalLocked": "決裁中",
+    "approvalSendFailed": "承認時に送信失敗",
+    "approvalLockedHint": "決裁に添付されたメールのため、決裁が終わるまで編集・送信できません。承認されるとこのまま送信されます。"
 }

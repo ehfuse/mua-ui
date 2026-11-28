@@ -451,5 +451,8 @@
     "historyReceived": "Ricevuta",
     "attachmentsLabel": "Allegati",
     "attachmentsCountSize": "{{count}} · {{size}}",
-    "me": "Io"
+    "me": "Io",
+    "approvalLocked": "In approvazione",
+    "approvalSendFailed": "Non inviata all'approvazione",
+    "approvalLockedHint": "Questa email è allegata a un'approvazione e non può essere modificata né inviata fino al termine. Una volta approvata verrà inviata così com'è."
 }

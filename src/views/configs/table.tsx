@@ -13,7 +13,7 @@ import LabelIcon from "@mui/icons-material/Label";
 import LabelOutlinedIcon from "@mui/icons-material/LabelOutlined";
 import type { MailLabel, MailMessageListItem } from "../../models/types";
 import { MailLabelChips } from "../components/MailLabels";
-import { formatCounterpart, formatMailListDate, scheduledPrefix, sendStateColor, sendStateLabel } from "../../utils/format";
+import { formatCounterpart, formatMailListDate, approvalStateLabel, scheduledPrefix, sendStateColor, sendStateLabel } from "../../utils/format";
 
 /** 복수 선택 상태(체크박스 컬럼) */
 /**
@@ -166,6 +166,12 @@ export function getMailColumns(
                         {sendStateLabel(row.send_state) ? (
                             <Box component="span" sx={{ color: sendStateColor(row.send_state), fontWeight: 700, mr: 0.75 }}>
                                 {sendStateLabel(row.send_state)}
+                            </Box>
+                        ) : null}
+                        {/* 결재에 실린 임시보관 메일 — 결재 중(잠김) · 승인 때 못 보냄. 글자 · 색은 바로 위 보내기 상태와 같다. */}
+                        {approvalStateLabel(row.approval_state) ? (
+                            <Box component="span" sx={{ color: sendStateColor(row.approval_state === "approving" ? "sending" : "failed"), fontWeight: 700, mr: 0.75 }}>
+                                {approvalStateLabel(row.approval_state)}
                             </Box>
                         ) : null}
                         <HighlightText text={row.translated_subject || row.subject || t("noSubject")} query={search} />
