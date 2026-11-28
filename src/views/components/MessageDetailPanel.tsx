@@ -586,7 +586,8 @@ export function MessageDetailPanel(props: MessageDetailPanelProps) {
                     데스크톱은 아이콘 줄이 왼쪽에서 이어지고 닫기 X 만 오른쪽이다. */}
                 {embedded ? <Box sx={{ flex: 1 }} /> : null}
                 {isDraft ? (
-                    <Button size="small" variant="contained" onClick={onEditDraft} sx={{ fontSize: "13.5px" }}>
+                    // 결재에 실려 잠긴 메일은 결재가 끝날 때까지 고치지 못한다(서버도 막는다) — 쓰기 창을 열었다가 저장에서 막히지 않게 단추를 끈다.
+                    <Button size="small" variant="contained" onClick={onEditDraft} disabled={detail.approval_state === "approving"} sx={{ fontSize: "13.5px" }}>
                         {t("continueDraft")}
                     </Button>
                 ) : (
