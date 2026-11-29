@@ -17,6 +17,13 @@ export declare function MailLabelChip({ label, maxWidth }: {
     label: MailLabel;
     maxWidth?: number;
 }): import("react").JSX.Element;
+/**
+ * 결재에 실린 임시보관 메일의 상태 칩 — 결재 중(파랑) · 승인 때 못 보냄(빨강). 라벨 칩과 같은 모양(색 바탕 사각 칩, 14px)
+ * (업무함 2026-11-29 사용자 지시 "결재중은 색상 사각칩으로" — 글자만 칠했더니 제목과 잘 갈리지 않았다).
+ */
+export declare function MailApprovalChip({ state }: {
+    state: string | null | undefined;
+}): import("react").JSX.Element | null;
 /** 메일 한 통의 라벨 칩들 — label_seqs 가운데 지금 있는 라벨만, 라벨 순서대로. */
 export declare function MailLabelChips({ seqs, labels, maxWidth, }: {
     seqs: number[] | undefined;

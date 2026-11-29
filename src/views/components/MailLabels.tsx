@@ -12,6 +12,7 @@ import AddIcon from "@mui/icons-material/Add";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LabelIcon from "@mui/icons-material/Label";
 import type { MailLabel } from "../../models/types";
+import { approvalStateLabel } from "../../utils/format";
 
 /**
  * 고르는 색 9가지 — 사람마다 아무 색이나 고르게 두면 칩 글자가 안 읽히는 색(연노랑 바탕에 흰 글자 등)이 생긴다.
@@ -73,6 +74,36 @@ export function MailLabelChip({ label, maxWidth = 120 }: { label: MailLabel; max
             }}
         >
             {label.name}
+        </Box>
+    );
+}
+
+/**
+ * 결재에 실린 임시보관 메일의 상태 칩 — 결재 중(파랑) · 승인 때 못 보냄(빨강). 라벨 칩과 같은 모양(색 바탕 사각 칩, 14px)
+ * (업무함 2026-11-29 사용자 지시 "결재중은 색상 사각칩으로" — 글자만 칠했더니 제목과 잘 갈리지 않았다).
+ */
+export function MailApprovalChip({ state }: { state: string | null | undefined }) {
+    const label = approvalStateLabel(state);
+    if (!label) return null;
+    return (
+        <Box
+            component="span"
+            sx={{
+                display: "inline-block",
+                verticalAlign: "middle",
+                whiteSpace: "nowrap",
+                px: 0.75,
+                mr: 0.75,
+                borderRadius: "4px",
+                fontSize: "14px",
+                lineHeight: "20px",
+                fontWeight: 500,
+                bgcolor: state === "approving" ? "#2563eb" : "#dc2626",
+                color: "#ffffff",
+                flexShrink: 0,
+            }}
+        >
+            {label}
         </Box>
     );
 }
