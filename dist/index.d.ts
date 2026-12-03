@@ -16,7 +16,7 @@ export { resetMailEntry } from "./internal/entryBootstrap";
 export { getMailboxUsage, loadMailboxUsage, mailboxUsageTarget, refreshMailboxUsageSoon, seedMailboxUsage, subscribeMailboxUsage, } from "./internal/mailboxUsage";
 export { subscribeMailCounts } from "./internal/mailCountsFeed";
 export { MailManageHost } from "./views/MailManageHost";
-export { requestMailAccountForm, requestMailFoldersManage, requestMailCompose, requestMailMessageView, requestMailManage, requestMailRuleForm, type MailComposeDraft, type MailManageRequest, type MailManageTab, } from "./internal/manageRequest";
+export { requestMailAccountForm, requestMailFoldersManage, requestMailFolderForm, requestMailCompose, requestMailMessageView, requestMailManage, requestMailRuleForm, type MailComposeDraft, type MailManageRequest, type MailManageTab, } from "./internal/manageRequest";
 export { requestMailRefresh } from "./internal/refreshRequest";
 export { MAIL_DRAG_TYPE, MAIL_DROP_OVER_ATTR, mailDropHandlers, type MailDropTarget } from "./internal/mailDrag";
 export { MailProviderIcon } from "./views/components/MailProviderIcon";

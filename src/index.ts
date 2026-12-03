@@ -60,6 +60,7 @@ export { MailManageHost } from "./views/MailManageHost";
 export {
     requestMailAccountForm,
     requestMailFoldersManage,
+    requestMailFolderForm,
     requestMailCompose,
     requestMailMessageView,
     requestMailManage,

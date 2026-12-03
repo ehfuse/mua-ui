@@ -5,7 +5,7 @@
  * **밖**일 수도 있다(사이드바 메일 그룹의 + 는 어느 화면에서든 눌린다). 여는 쪽은 여기에 요청만 적고,
  * 호스트가 마운트돼 있으면 즉시(구독), 아직 없으면 마운트 때(consume) 연다. 요청은 마지막 것 하나만 남긴다.
  */
-import type { MailAccount, MailRule, MailRuleFormPrefill } from "../models/types";
+import type { MailAccount, MailRule, MailRuleFormPrefill, MailUserFolder } from "../models/types";
 /** 관리 다이얼로그 탭 — views/dialogs/MailManageDialog 와 같은 값(그쪽 import 를 피해 여기서도 선언). */
 export type MailManageTab = "accounts" | "folders" | "rules" | "labels";
 export type MailManageRequest = {
@@ -22,6 +22,9 @@ export type MailManageRequest = {
     kind: "rule";
     rule: MailRule | null;
     prefill: MailRuleFormPrefill | null;
+} | {
+    kind: "folder";
+    folder: MailUserFolder | null;
 } | {
     kind: "message";
     seq: number;
@@ -55,6 +58,11 @@ export declare function requestMailFoldersManage(): void;
 export declare function requestMailAccountForm(account?: MailAccount | null): void;
 /** 규칙 추가(null)/수정 폼을 연다 — prefill 은 우클릭 "규칙 만들기" 의 보낸 사람 힌트 등. */
 export declare function requestMailRuleForm(rule?: MailRule | null, prefill?: MailRuleFormPrefill | null): void;
+/**
+ * 메일함 추가(null)/수정 창을 바로 연다(0.4.120, 2026-12-03) — 앱 사이드바 메일함 묶음의 + 가 부른다.
+ * 전에는 관리 창(메일함 목록)을 연 뒤 [메일함 만들기]를 한 번 더 눌러야 했다. 관리 창의 [만들기] · ✎ 와 같은 창이다.
+ */
+export declare function requestMailFolderForm(folder?: MailUserFolder | null): void;
 /** 대기 중인 요청을 가져가고 지운다(호스트 전용). */
 export declare function consumeMailManageRequest(): MailManageRequest | null;
 /** 요청 변경 구독(호스트가 마운트 동안 건다). */

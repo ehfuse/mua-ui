@@ -34,6 +34,7 @@ import { MailManageDialog } from "./dialogs/MailManageDialog";
 import { MailAccountFormDialog } from "./dialogs/MailAccountFormDialog";
 import { MailHostedProfileDialog } from "./dialogs/MailHostedProfileDialog";
 import { MailRuleFormDialog } from "./dialogs/MailRuleFormDialog";
+import { MailFolderFormDialog } from "./dialogs/MailFoldersList";
 import { ComposeDialog } from "./dialogs/ComposeDialog";
 import { useComposeController } from "../controllers/composeController";
 
@@ -274,6 +275,9 @@ export function MailManageHost() {
         />
     ) : null;
 
+    // 메일함 추가 · 수정 창(0.4.120 — requestMailFolderForm). 관리 창을 거치지 않고 바로 연다.
+    const [folderEditing, setFolderEditing] = useState<{ folder: MailUserFolder | null } | null>(null);
+
     // 열기 요청 소비 — 마운트 때 대기 중인 것 + 이후 들어오는 것.
     useEffect(() => {
         const check = () => {
@@ -287,6 +291,7 @@ export function MailManageHost() {
                 else if (!accountsReadOnly) accountForm.form.actions.openDialog(null);
             }
             else if (request.kind === "message") openView(request.seq);
+            else if (request.kind === "folder") setFolderEditing({ folder: request.folder });
             else setRuleEditing({ rule: request.rule, prefill: request.prefill });
         };
         check();
@@ -350,6 +355,12 @@ export function MailManageHost() {
                 account={hostedEditing}
                 onClose={() => setHostedOpen(false)}
                 onSaved={refreshAccounts}
+            />
+            <MailFolderFormDialog
+                open={Boolean(folderEditing)}
+                folder={folderEditing?.folder ?? null}
+                onClose={() => setFolderEditing(null)}
+                onChanged={refreshFolders}
             />
             <MailRuleFormDialog
                 open={Boolean(ruleEditing)}
