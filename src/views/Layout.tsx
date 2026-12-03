@@ -77,7 +77,7 @@ import { getMailColumns } from "./configs/table";
 import { MAIL_DRAG_TYPE, beginMailDrag, endMailDrag, mailDropAccepts } from "../internal/mailDrag";
 import LabelOutlinedIcon from "@mui/icons-material/LabelOutlined";
 import AddIcon from "@mui/icons-material/Add";
-import { LabelCheckIcon, MailLabelDot, MailLabelMenu, labelCheckStates, labelColor } from "./components/MailLabels";
+import { LabelCheckIcon, MailLabelMark, MailLabelMenu, autoLabelsFirst, isAutoLabel, labelCheckStates, labelColor } from "./components/MailLabels";
 import { MailLabelFormDialog } from "./dialogs/MailLabelsList";
 import { ComposeDialog } from "./dialogs/ComposeDialog";
 import { toRouteFolder } from "../utils/routeFolder";
@@ -247,11 +247,13 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
     const labelScope = labelScopeOf(allAccounts, filters.mailAccountSeq);
     const labels = useMemo(() => labelsInScope(allLabels, labelScope), [allLabels, labelScope]);
     // 갈래 탭의 라벨(0.4.74) — 전체 보기면 개인 + 내가 쓰는 공용 메일함의 공용 라벨(같은 이름은 하나). 달기 메뉴는 위 labels(메일함마다) 그대로.
-    const tabLabels = useMemo(() => tabLabelsOf(allLabels, allAccounts, filters.mailAccountSeq), [allLabels, allAccounts, filters.mailAccountSeq]);
+    // 자동 분류(거래처 · 고객 · 주문 — kind)가 앞(0.4.119).
+    const tabLabels = useMemo(() => autoLabelsFirst(tabLabelsOf(allLabels, allAccounts, filters.mailAccountSeq)), [allLabels, allAccounts, filters.mailAccountSeq]);
     // 고른 메일들에 다는 메뉴(0.4.75) — 공용 메일함을 보면 그 라벨 + 내 개인 라벨 이름, 전체 · 개인 보기면 탭과 같은 이름 목록.
     const menuLabels = useMemo(
         // 공용 메일함을 보면 조직 라벨만(개인 라벨은 공용 메일에 달지 않는다 — 0.4.108), 아니면 탭과 같은 목록.
-        () => (labelScope > 0 ? labels : tabLabels),
+        // 자동 분류는 서버가 단다 — 사람이 다는 메뉴에서 뺀다(0.4.119).
+        () => (labelScope > 0 ? labels : tabLabels).filter((label) => !isAutoLabel(label)),
         [labelScope, labels, allLabels, tabLabels]
     );
     /** 라벨 탭을 골랐다 — 같은 이름 라벨 묶음까지 함께 거른다. */
@@ -1661,6 +1663,29 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
                 ? "starred"
                 : "all";
     const desktopUnread = filters.folder === "inbox" ? counts.inbox_unread : 0;
+    /** 라벨 탭 하나 — 자동 분류는 갈래 아이콘 · 우클릭 고치기 없음, 사람 라벨은 꼬리표 · 우클릭으로 고치기. */
+    const labelTab = (label: MailLabel) => (
+        <Tab
+            key={label.seq}
+            value={`label:${label.seq}`}
+            onContextMenu={
+                isAutoLabel(label)
+                    ? undefined
+                    : (event) => {
+                          event.preventDefault();
+                          setEditingLabel(label);
+                      }
+            }
+            label={
+                <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, maxWidth: 160 }}>
+                    <MailLabelMark label={label} />
+                    <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {label.name}
+                    </Box>
+                </Box>
+            }
+        />
+    );
     const scopeTabsPanel = desktopScopeTabs ? (
         <Box sx={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
             {/* 탭 줄 오른쪽 끝 — 사서함 사용량 게이지(기업메일 사서함을 볼 때만, 2026-10-27). 밑줄은 줄 전체에 건다. */}
@@ -1713,6 +1738,8 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
                         )
                     }
                 />
+                {/* 자동 분류(거래처 · 고객 · 주문, 0.4.119)는 별표 · 라벨보다 앞 — 갈래 아이콘. 서버가 세우는 것이라 우클릭 고치기는 없다. */}
+                {tabLabels.filter(isAutoLabel).map(labelTab)}
                 {/* 별표는 글 대신 노란 별(0.3.158) — 목록 행의 켜진 별과 같은 아이콘 · 같은 노랑이라 무엇을 거르는 탭인지 바로 보인다. */}
                 <Tab
                     value="starred"
@@ -1720,24 +1747,7 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
                     sx={{ minWidth: 56 }}
                     label={<StarRoundedIcon sx={{ fontSize: 22, color: "#f59e0b", fill: "currentColor" }} />}
                 />
-                {tabLabels.map((label) => (
-                    <Tab
-                        key={label.seq}
-                        value={`label:${label.seq}`}
-                        onContextMenu={(event) => {
-                            event.preventDefault();
-                            setEditingLabel(label);
-                        }}
-                        label={
-                            <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, maxWidth: 160 }}>
-                                <MailLabelDot color={labelColor(label)} />
-                                <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                                    {label.name}
-                                </Box>
-                            </Box>
-                        }
-                    />
-                ))}
+                {tabLabels.filter((label) => !isAutoLabel(label)).map(labelTab)}
             </Tabs>
             <MailboxUsageGauge
                 accounts={allAccounts}

@@ -31,6 +31,15 @@ export declare function MailLabelChips({ seqs, labels, maxWidth, }: {
     maxWidth?: number;
 }): import("react").JSX.Element | null;
 /** 라벨 색 점(탭 · 메뉴 · 관리 목록) */
+/** 자동 분류 라벨인가(0.4.119) — 서버가 다는 갈래(kind). 꺼 둔 것("partner:off")은 서버가 보내지 않는다. */
+export declare const isAutoLabel: (label: Pick<MailLabel, "kind">) => boolean;
+/** 자동 분류를 앞으로 — 별표 · 라벨 탭보다 먼저(0.4.119). 같은 갈래 안 차례는 그대로. */
+export declare function autoLabelsFirst<L extends Pick<MailLabel, "kind">>(labels: L[]): L[];
+/** 라벨 표시 — 자동 분류면 갈래 아이콘, 사람이 만든 라벨이면 꼬리표(MailLabelDot). 색은 라벨 색. */
+export declare function MailLabelMark({ label, size }: {
+    label: Pick<MailLabel, "kind" | "color">;
+    size?: number;
+}): import("react").JSX.Element;
 export declare function MailLabelDot({ color, size }: {
     color: string;
     size?: number;

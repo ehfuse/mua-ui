@@ -20,7 +20,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import { mfs } from "../../internal/mobileFontScale";
 import type { MailLabel } from "../../models/types";
-import { MailLabelDot, labelColor } from "./MailLabels";
+import { MailLabelMark } from "./MailLabels";
 
 /** 갈래 — 전체 · 안 읽음 · 별표 · 라벨. */
 export type MailMobileScope = "all" | "unread" | "starred" | "label";
@@ -160,7 +160,7 @@ export function MailMobileTop({
                             {/* 라벨을 골라 두었으면 탭 글자가 그 라벨(색 꼬리표 + 이름)이 된다. */}
                             {isLabel && selected && pickedLabel ? (
                                 <>
-                                    <MailLabelDot color={labelColor(pickedLabel)} size={18} />
+                                    <MailLabelMark label={pickedLabel} size={18} />
                                     <Box component="span" sx={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>
                                         {pickedLabel.name}
                                     </Box>
@@ -221,7 +221,7 @@ export function MailMobileTop({
                             }}
                             sx={{ fontSize: 15, gap: 1 }}
                         >
-                            <MailLabelDot color={labelColor(label)} />
+                            <MailLabelMark label={label} />
                             <Box component="span" sx={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                 {label.name}
                             </Box>

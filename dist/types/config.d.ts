@@ -18,6 +18,7 @@ import type { VirtualDataTableProps } from "@ehfuse/mui-virtual-data-table";
 import type { ComponentType, ReactNode } from "react";
 import type { ListLayoutProps } from "@ehfuse/mui-dashboard-layout";
 import type { FormDialogProps } from "@ehfuse/mui-form-dialog";
+import type { MailMessageDetail } from "../models/types";
 /** 메일 UI 가 필요로 하는 로그인 계정 정보다(소비처 계정 객체의 부분집합). */
 export interface MuaAccount {
     seq?: number;
@@ -238,6 +239,11 @@ export interface MuaConfig {
      * 창을 띄우고 그 창에서 windowMessageSeq 를 주는 것은 소비처 몫이다.
      */
     openMessageWindow?: (seq: number) => boolean | void;
+    /**
+     * 메일 상세 머리줄에 소비처 단추를 더한다(0.4.119, 업무함 2026-12-01 "발주서 메일 → 수주에 넣기") — ⋮ 더보기 바로 뒤에 그린다.
+     * 그 메일에 맞는 단추가 없으면 null 을 돌려준다. 단추 모양(크기 · 글자)은 이웃 단추에 맞추는 것이 소비처 몫이다.
+     */
+    renderDetailActions?: (detail: MailMessageDetail) => ReactNode;
     /** 이 화면이 메일 창이면 보여 줄 메일 번호(0.4.12) — 주면 목록 없이 그 메일 하나만 창 가득 그린다. */
     windowMessageSeq?: number;
     /**

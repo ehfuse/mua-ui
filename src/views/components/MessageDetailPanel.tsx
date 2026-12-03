@@ -364,6 +364,8 @@ export function MessageDetailPanel(props: MessageDetailPanelProps) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [counterpart, detail?.seq]);
     const toolbarSlot = useContext(DetailToolbarSlotContext);
+    // 소비처가 머리줄에 더하는 단추(0.4.119 — config.renderDetailActions).
+    const { renderDetailActions } = useMuaConfig();
     // 스팸 신고/삭제/영구 삭제/수신 거부 확인 팝퍼(앵커 = 누른 단추). 수신 거부는 주소를 함께 든다(2026-11-03 — 가운데 확인 창에서 옮겼다).
     const [confirm, setConfirm] = useState<{
         anchorEl: HTMLElement | null;
@@ -833,6 +835,7 @@ export function MessageDetailPanel(props: MessageDetailPanelProps) {
                         </MenuItem>
                     ))}
                 </Menu>
+                {renderDetailActions ? renderDetailActions(detail) : null}
                 {embedded ? null : <Box sx={{ flex: 1 }} />}
                 {/* 새 창으로 열기(0.4.12) — 메일을 따로 띄워 두고 업무 등 다른 화면을 쓰게. */}
                 {embedded || !onOpenWindow ? null : (

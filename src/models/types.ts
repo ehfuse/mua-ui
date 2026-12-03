@@ -123,6 +123,11 @@ export interface MailLabel {
     name: string; // 이름
     color: string; // 칩 바탕색 #rrggbb
     sort_no: number; // 순서
+    /**
+     * 자동 분류(0.4.119) — 서버가 세우고 서버가 다는 조직 라벨(업무함: partner 거래처 · customer 고객 · order 주문). 비면 사람이 만든 라벨.
+     * 자동 분류는 라벨 꼬리표 대신 갈래 아이콘으로, 별표 · 라벨 탭보다 앞에 서고, 사람이 다는 라벨 메뉴에는 나오지 않는다.
+     */
+    kind?: string;
 }
 
 /** 상세(본문·첨부 포함) */

@@ -11,6 +11,10 @@ import IndeterminateCheckBoxIcon from "@mui/icons-material/IndeterminateCheckBox
 import AddIcon from "@mui/icons-material/Add";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LabelIcon from "@mui/icons-material/Label";
+import HandshakeOutlinedIcon from "@mui/icons-material/HandshakeOutlined";
+import ContactsOutlinedIcon from "@mui/icons-material/ContactsOutlined";
+import MoveToInboxOutlinedIcon from "@mui/icons-material/MoveToInboxOutlined";
+import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import type { MailLabel } from "../../models/types";
 import { approvalStateLabel } from "../../utils/format";
 
@@ -131,6 +135,26 @@ export function MailLabelChips({
 }
 
 /** 라벨 색 점(탭 · 메뉴 · 관리 목록) */
+/** 자동 분류 라벨인가(0.4.119) — 서버가 다는 갈래(kind). 꺼 둔 것("partner:off")은 서버가 보내지 않는다. */
+export const isAutoLabel = (label: Pick<MailLabel, "kind">): boolean => Boolean(label.kind);
+
+/** 자동 분류를 앞으로 — 별표 · 라벨 탭보다 먼저(0.4.119). 같은 갈래 안 차례는 그대로. */
+export function autoLabelsFirst<L extends Pick<MailLabel, "kind">>(labels: L[]): L[] {
+    return [...labels.filter(isAutoLabel), ...labels.filter((label) => !isAutoLabel(label))];
+}
+
+/** 자동 분류 갈래 아이콘 — 업무함 레일 아이콘과 같은 것(거래처 악수 · 고객 연락처 · 주문 받은함). 모르는 갈래는 반짝이. */
+const KIND_ICONS: Record<string, typeof LabelIcon> = { partner: HandshakeOutlinedIcon, customer: ContactsOutlinedIcon, order: MoveToInboxOutlinedIcon };
+
+/** 라벨 표시 — 자동 분류면 갈래 아이콘, 사람이 만든 라벨이면 꼬리표(MailLabelDot). 색은 라벨 색. */
+export function MailLabelMark({ label, size = 20 }: { label: Pick<MailLabel, "kind" | "color">; size?: number }) {
+    if (label.kind) {
+        const Icon = KIND_ICONS[label.kind] ?? AutoAwesomeOutlinedIcon;
+        return <Icon sx={{ fontSize: size, color: labelColor(label), flexShrink: 0 }} />;
+    }
+    return <MailLabelDot color={labelColor(label)} size={size} />;
+}
+
 export function MailLabelDot({ color, size = 20 }: { color: string; size?: number }) {
     // 원이 아니라 목록 행의 라벨 단추와 같은 꼬리표 모양으로 그린다(2026-10-16) — 탭·메뉴의 원은 "안 읽음 점" 처럼 읽혀 라벨인 줄 몰랐다.
     return <LabelIcon sx={{ fontSize: size, color: color || "#64748b", flexShrink: 0 }} />;
