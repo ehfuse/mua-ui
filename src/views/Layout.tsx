@@ -275,8 +275,9 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
         // 그 메일 자리(공용 메일함 · 개인)의 라벨 + 내 개인 라벨 + 탭에 선 라벨 이름(0.4.75 — 이름으로 다시 쓴다. 서버가 그 자리 라벨로 바꿔 달고 없으면 만든다).
         // 탭 라벨도 넣는다(0.4.100, 2026-11-25 사용자 지적 "수원대학교 라벨이 왜 안 나오지") — 전체 보기 탭에는 공용 메일함 라벨이 서는데,
         // 개인 메일의 메뉴에는 그 자리 · 개인 라벨만 떠 탭에 보이는 라벨을 달 수 없었다.
+        // 자동 분류(거래처 · 고객 · 주문 — kind)는 서버가 단다 — 줄 메뉴에서도 뺀다(0.4.121, 2026-12-03 사용자 "이제 거래처 라벨은 필요없어. 자동탭 분류되니까").
         (row: { mail_account_seq: number }) =>
-            mergeLabelsByName(labelsInScope(allLabels, labelScopeOf(allAccounts, row.mail_account_seq))),
+            mergeLabelsByName(labelsInScope(allLabels, labelScopeOf(allAccounts, row.mail_account_seq))).filter((label) => !isAutoLabel(label)),
         [allLabels, allAccounts, tabLabels]
     );
     useEffect(() => {
