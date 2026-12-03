@@ -335,6 +335,8 @@
     "ruleSavedApplied": "Regel gespeichert und auf {{affected}} von {{scanned}} E-Mails im Posteingang angewendet.",
     "rulesNote": "Regeln werden beim Empfang neuer E-Mails von oben nach unten angewendet (Reihenfolge per Ziehen des linken Ziehpunkts ändern). Klicken Sie bei einer Regel auf ▶ (Jetzt anwenden), um sie auf vorhandene E-Mails anzuwenden.",
     "rulesTab": "Regeln",
+    "viewRule": "Regel anzeigen",
+    "sharedRuleViewOnly": "Sie können diese gemeinsame Regel nur ansehen. Zum Bearbeiten ist die Berechtigung „Gemeinsame Postfächer und Regeln verwalten“ nötig.",
     "ruleAppliesTo": "Anwenden auf E-Mails in",
     "ruleMyMail": "Meine E-Mails (persönliche Regel)",
     "ruleSharedMail": "{{name}} (gemeinsame Regel)",

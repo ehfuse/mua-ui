@@ -31,6 +31,7 @@ export interface MailAccount {
     share_members?: number[];
     share_units?: number[];
     can_manage_share?: boolean;
+    can_manage_rules?: boolean;
     name: string;
     email: string;
     incoming_protocol: IncomingProtocol;
@@ -432,6 +433,7 @@ export interface MailRule {
     seq: number;
     account_seq: number;
     mail_account_seq?: number;
+    can_manage?: boolean;
     name: string;
     enabled: boolean;
     sort_order: number;

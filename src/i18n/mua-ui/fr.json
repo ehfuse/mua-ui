@@ -335,6 +335,8 @@
     "ruleSavedApplied": "Règle enregistrée et appliquée à {{affected}} message(s) sur {{scanned}} dans la boîte de réception.",
     "rulesNote": "Les règles s'exécutent de haut en bas à l'arrivée des nouveaux e-mails (faites glisser la poignée à gauche pour réorganiser). Utilisez ▶ (Appliquer maintenant) pour appliquer une règle aux e-mails existants.",
     "rulesTab": "Règles",
+    "viewRule": "Voir la règle",
+    "sharedRuleViewOnly": "Vous pouvez seulement consulter cette règle partagée. La modifier requiert l'autorisation « Gérer les boîtes et règles partagées ».",
     "ruleAppliesTo": "Appliquer aux e-mails de",
     "ruleMyMail": "Mes e-mails (règle personnelle)",
     "ruleSharedMail": "{{name}} (règle partagée)",

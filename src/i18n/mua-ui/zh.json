@@ -335,6 +335,8 @@
     "ruleSavedApplied": "规则已保存，并已应用到收件箱 {{scanned}} 封邮件中的 {{affected}} 封。",
     "rulesNote": "接收新邮件时将自上而下依次应用规则（可拖动左侧手柄调整顺序）。现有邮件可通过各规则的 ▶（立即应用）进行应用。",
     "rulesTab": "规则",
+    "viewRule": "查看规则",
+    "sharedRuleViewOnly": "你只能查看此共享规则。编辑需要组织的“管理共享邮箱和共享规则”权限。",
     "ruleAppliesTo": "规则应用于",
     "ruleMyMail": "我的邮件（个人规则）",
     "ruleSharedMail": "{{name}}（共享规则）",

@@ -335,6 +335,8 @@
     "ruleSavedApplied": "Regola salvata e applicata a {{affected}} su {{scanned}} messaggi in Posta in arrivo.",
     "rulesNote": "Le regole vengono eseguite dall'alto verso il basso all'arrivo dei nuovi messaggi (trascini la maniglia a sinistra per riordinare). Usi ▶ (Applica ora) su una regola per applicarla ai messaggi esistenti.",
     "rulesTab": "Regole",
+    "viewRule": "Visualizza regola",
+    "sharedRuleViewOnly": "Puoi solo visualizzare questa regola condivisa. Per modificarla serve il permesso \"Gestisci caselle e regole condivise\".",
     "ruleAppliesTo": "Applica alla posta di",
     "ruleMyMail": "La mia posta (regola personale)",
     "ruleSharedMail": "{{name}} (regola condivisa)",

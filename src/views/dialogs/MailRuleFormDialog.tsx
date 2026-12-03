@@ -137,6 +137,8 @@ export function MailRuleFormDialog({ open, rule, prefill, folders: folderProp, s
     }, [labelProp, createdLabels]);
     const [busy, setBusy] = useState(false);
     const [applyNow, setApplyNow] = useState(false); // 저장 후 받은편지함의 기존 메일에도 바로 적용
+    // 공용 규칙을 고칠 권한이 없으면 보기 전용(0.4.124 — 2026-12-03 사용자 지시 "권한에 따라 수정") — 칸을 막고 [닫기]만 둔다.
+    const readOnly = rule?.can_manage === false;
     const [fromMenu, setFromMenu] = useState<{ index: number; anchor: HTMLElement } | null>(null); // 보낸 사람 후보 메뉴
     // hints(보낸 사람 후보)는 폼 값이 아니므로 분리
     const { hints, ...prefillValues } = prefill ?? {};
@@ -263,15 +265,28 @@ export function MailRuleFormDialog({ open, rule, prefill, folders: folderProp, s
                 sx={isMobile ? MOBILE_FULL_WIDTH_ACTIONS_SX : undefined}
                 open={open}
                 onClose={requestClose}
-                title={{ text: values.seq > 0 ? t("editRule") : t("createRule") }}
-                titleIcons={{ delete: { visible: values.seq > 0 } }}
-                onDelete={values.seq > 0 ? remove : undefined}
+                title={{ text: readOnly ? t("viewRule") : values.seq > 0 ? t("editRule") : t("createRule") }}
+                titleIcons={{ delete: { visible: values.seq > 0 && !readOnly } }}
+                onDelete={values.seq > 0 && !readOnly ? remove : undefined}
                 tabs={{ visible: false }}
                 locale={formDialogLocale()}
                 maxWidth="sm"
                 scrollPastLastSection={false}
                 contentBottomPadding={24}
                 sections={[
+                    ...(readOnly
+                        ? [
+                              {
+                                  id: "mail-rule-readonly",
+                                  showTitle: false,
+                                  children: (
+                                      <Typography sx={{ fontSize: 15, color: "#111", bgcolor: "#f1f5f9", borderRadius: 1, px: 2, py: 1.5, width: "100%" }}>
+                                          {t("sharedRuleViewOnly")}
+                                      </Typography>
+                                  ),
+                              },
+                          ]
+                        : []),
                     {
                         id: "mail-rule-basic",
                         title: t("basic"),
@@ -613,10 +628,19 @@ export function MailRuleFormDialog({ open, rule, prefill, folders: folderProp, s
                             </Box>
                         ),
                     },
-                ]}
+                ].map((section) => (readOnly && section.id !== "mail-rule-readonly" ? { ...section, children: <Box sx={{ pointerEvents: "none", width: "100%" }} aria-disabled>{section.children}</Box> } : section))}
                 actions={{
                     visible: true,
                     showCancelButton: false,
+                    ...(readOnly
+                        ? {
+                              right: (
+                                  <Button variant="contained" onClick={requestClose} sx={isMobile ? { flex: 1 } : undefined}>
+                                      {t("close")}
+                                  </Button>
+                              ),
+                          }
+                        : {}),
                     // 모바일은 [취소][저장] 50/50 전폭(스위치는 본문으로), 데스크톱은 스위치 왼쪽 + 버튼 오른쪽
                     ...(isMobile
                         ? {

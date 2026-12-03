@@ -106,7 +106,10 @@ function RuleRow({
     // 드래그 정렬(핸들에서만 시작)
     const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
         id: rule.seq,
+        disabled: rule.can_manage === false,
     });
+    // 공용 규칙을 고칠 권한이 없으면 보기만(0.4.124) — 켜고 끄기 · 지금 적용 · 삭제 · 순서를 막고, ✎ 는 보기 전용 창을 연다.
+    const canManage = rule.can_manage !== false;
     const toggle = useCallback(
         async (enabled: boolean) => {
             try {
@@ -178,7 +181,8 @@ function RuleRow({
                     display: "flex",
                     alignItems: "center",
                     alignSelf: "center",
-                    cursor: isDragging ? "grabbing" : "grab",
+                    cursor: !canManage ? "default" : isDragging ? "grabbing" : "grab",
+                    visibility: canManage ? "visible" : "hidden",
                     color: "#94a3b8",
                     touchAction: "none",
                     mr: -0.5,
@@ -187,8 +191,10 @@ function RuleRow({
             >
                 <DragIndicatorIcon fontSize="small" />
             </Box>
-            <Tooltip title={rule.enabled ? t("ruleOnTurnOff") : t("ruleOffTurnOn")}>
-                <Switch checked={rule.enabled} onChange={(_, v) => void toggle(v)} />
+            <Tooltip title={!canManage ? t("sharedRuleViewOnly") : rule.enabled ? t("ruleOnTurnOff") : t("ruleOffTurnOn")}>
+                <span>
+                    <Switch checked={rule.enabled} disabled={!canManage} onChange={(_, v) => void toggle(v)} />
+                </span>
             </Tooltip>
             <Box sx={{ minWidth: 0, ...(isMobile ? { gridColumn: "1 / -1", gridRow: 2 } : {}) }}>
                 {/* 이름 옆 칩 — 공용 규칙은 그 공용 메일 계정(0.4.123), 개인 규칙은 "개인"(공용 계정이 있을 때만 — 없으면 모두 개인이라 칩이 군더더기). */}
@@ -221,22 +227,24 @@ function RuleRow({
                         <IconButton
                             size="small"
                             onClick={() => void apply()}
-                            disabled={applying || !rule.enabled}
+                            disabled={applying || !rule.enabled || !canManage}
                             aria-label={t("applyNow")}
                         >
                             <PlayArrowIcon fontSize="small" />
                         </IconButton>
                     </span>
                 </Tooltip>
-                <Tooltip title={t("edit")}>
-                    <IconButton size="small" onClick={onEdit} aria-label={t("edit")}>
+                <Tooltip title={canManage ? t("edit") : t("viewRule")}>
+                    <IconButton size="small" onClick={onEdit} aria-label={canManage ? t("edit") : t("viewRule")}>
                         <EditOutlinedIcon fontSize="small" />
                     </IconButton>
                 </Tooltip>
-                <Tooltip title={t("delete")}>
-                    <IconButton size="small" onClick={remove} aria-label={t("delete")}>
-                        <TrashIcon fontSize="small" />
-                    </IconButton>
+                <Tooltip title={canManage ? t("delete") : t("sharedRuleViewOnly")}>
+                    <span>
+                        <IconButton size="small" onClick={remove} aria-label={t("delete")} disabled={!canManage}>
+                            <TrashIcon fontSize="small" />
+                        </IconButton>
+                    </span>
                 </Tooltip>
             </Stack>
         </Box>

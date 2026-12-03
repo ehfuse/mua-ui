@@ -335,6 +335,8 @@
     "ruleSavedApplied": "Đã lưu quy tắc và áp dụng cho {{affected}} trên {{scanned}} thư trong hộp thư đến.",
     "rulesNote": "Các quy tắc được áp dụng lần lượt từ trên xuống dưới khi có thư mới (kéo tay cầm bên trái để đổi thứ tự). Nhấn ▶ (Áp dụng ngay) để áp dụng quy tắc cho thư hiện có.",
     "rulesTab": "Quy tắc",
+    "viewRule": "Xem quy tắc",
+    "sharedRuleViewOnly": "Bạn chỉ xem được quy tắc dùng chung này. Cần quyền \"Quản lý hộp thư và quy tắc dùng chung\" để sửa.",
     "ruleAppliesTo": "Áp dụng cho thư của",
     "ruleMyMail": "Thư của tôi (quy tắc cá nhân)",
     "ruleSharedMail": "{{name}} (quy tắc dùng chung)",

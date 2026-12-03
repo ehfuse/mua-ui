@@ -35,6 +35,7 @@ export interface MailAccount {
     share_members?: number[]; // 공개 범위가 members 일 때의 구성원 seq
     share_units?: number[]; // 공개 범위가 units 일 때의 부서 seq
     can_manage_share?: boolean; // 공개 범위를 바꿀 수 있는가(그 조직 소유자 · 관리자 — 서버가 준다, 0.4.103)
+    can_manage_rules?: boolean; // 공용 계정 — 공용 규칙을 만들 · 고칠 수 있는가(조직 권한 "공용 메일함 · 공용 규칙 관리", 0.4.124)
     name: string; // 표시 이름
     email: string; // 메일 주소
     incoming_protocol: IncomingProtocol; // 수신 프로토콜
@@ -452,7 +453,8 @@ export interface MailRuleActions {
 export interface MailRule {
     seq: number; // seq
     account_seq: number; // 만든 사람(개인 규칙이면 주인)
-    mail_account_seq?: number; // 0 = 개인 규칙, 그 외 = 이 공용 메일 계정의 공용 규칙 — 그 계정을 쓰는 사람 모두가 보고 고친다(0.4.123)
+    mail_account_seq?: number; // 0 = 개인 규칙, 그 외 = 이 공용 메일 계정의 공용 규칙 — 그 계정을 쓰는 사람 모두가 본다(0.4.123)
+    can_manage?: boolean; // 고칠 수 있나 — 공용 규칙은 그 조직의 "공용 메일함 · 공용 규칙 관리" 권한(0.4.124). false 면 보기만
     name: string; // 이름
     enabled: boolean; // 사용
     sort_order: number; // 순서
