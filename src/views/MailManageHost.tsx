@@ -45,6 +45,8 @@ export function MailManageHost() {
     const allAccounts = state.useValue("accounts") as MailAccount[];
     const allFolders = state.useValue("folders") as MailUserFolder[];
     const rules = state.useValue("rules") as MailRule[];
+    // 공용 규칙을 걸 수 있는 공용 메일 계정(0.4.123) — 내가 쓰는 공용 계정 전부(관리 창처럼 보는 조직과 무관).
+    const sharedRuleAccounts = useMemo(() => (allAccounts ?? []).filter((a) => a.scope === "shared"), [allAccounts]);
     const storedLabels = state.useValue("labels") as MailLabel[];
     // 라벨 관리는 지금 메일 화면에서 보는 메일함의 묶음 — 공용 메일함이면 그 공용 라벨(같이 쓰는 사람 모두의 것, 2026-11-11).
     const filters = state.useValue("filters") as MailFilters;
@@ -367,6 +369,7 @@ export function MailManageHost() {
                 rule={ruleEditing?.rule ?? null}
                 prefill={ruleEditing?.prefill ?? null}
                 folders={folders}
+                sharedAccounts={sharedRuleAccounts}
                 labels={ruleLabels}
                 onFoldersChanged={refreshFolders}
                 onLabelsChanged={() => void state.actions.loadLabels()}

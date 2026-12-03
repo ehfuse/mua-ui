@@ -177,6 +177,7 @@ export function MailManageDialog({
                             <MailRulesList
                                 rules={rules}
                                 folders={folders}
+                                accounts={accounts}
                                 onEdit={onEditRule}
                                 onChanged={onRulesChanged}
                             />

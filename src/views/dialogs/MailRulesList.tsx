@@ -17,11 +17,12 @@ import { ConfirmDialog, ErrorAlert, SuccessAlert } from "@ehfuse/alerts";
 import { mailApi, unwrap } from "../../apis/mailApi";
 import { TrashIcon } from "../../internal/icons";
 import { Tooltip } from "../../internal/Tooltip";
-import type { MailRule, MailUserFolder } from "../../models/types";
+import type { MailAccount, MailRule, MailUserFolder } from "../../models/types";
 
 interface MailRulesListProps {
     rules: MailRule[]; // 규칙 목록
     folders: MailUserFolder[]; // 메일함(동작 요약용)
+    accounts?: MailAccount[]; // 메일 계정 — 공용 규칙 칩에 그 계정 이름(0.4.123)
     onEdit: (rule: MailRule) => void; // 규칙 수정
     onChanged: () => void; // 변경 후(목록·메일 재조회)
 }
@@ -62,15 +63,42 @@ function summarizeActions(rule: MailRule, folders: MailUserFolder[]): string {
     return parts.join(" · ") || "-";
 }
 
+/** 규칙이 걸리는 곳 칩 — 공용 규칙은 그 공용 메일 계정 이름(파랑), 개인 규칙은 "개인"(회색). 메일함 관리의 개인 · 공용 칩과 같은 꼴. */
+function RuleScopeChip({ rule, accounts }: { rule: MailRule; accounts?: MailAccount[] }) {
+    const boxSeq = rule.mail_account_seq ?? 0;
+    const box = boxSeq > 0 ? accounts?.find((a) => a.seq === boxSeq) : undefined;
+    const shared = boxSeq > 0;
+    return (
+        <Box
+            component="span"
+            title={box?.email}
+            sx={{
+                px: 0.75,
+                py: 0.2,
+                borderRadius: "4px",
+                fontSize: "12.5px",
+                fontWeight: 600,
+                whiteSpace: "nowrap",
+                color: shared ? "#1d4ed8" : "#334155",
+                bgcolor: shared ? "#eff6ff" : "#f1f5f9",
+            }}
+        >
+            {shared ? t("ruleSharedChip", { name: box?.name || box?.email || `#${boxSeq}` }) : t("personal")}
+        </Box>
+    );
+}
+
 /** 규칙 한 줄 */
 function RuleRow({
     rule,
     folders,
+    accounts,
     onEdit,
     onChanged,
 }: {
     rule: MailRule;
     folders: MailUserFolder[];
+    accounts?: MailAccount[];
     onEdit: () => void;
     onChanged: () => void;
 }) {
@@ -163,9 +191,15 @@ function RuleRow({
                 <Switch checked={rule.enabled} onChange={(_, v) => void toggle(v)} />
             </Tooltip>
             <Box sx={{ minWidth: 0, ...(isMobile ? { gridColumn: "1 / -1", gridRow: 2 } : {}) }}>
-                <Typography noWrap sx={{ fontSize: "16px", fontWeight: 700, color: "#111" }}>
-                    {rule.name || t("noNameParen")}
-                </Typography>
+                {/* 이름 옆 칩 — 공용 규칙은 그 공용 메일 계정(0.4.123), 개인 규칙은 "개인"(공용 계정이 있을 때만 — 없으면 모두 개인이라 칩이 군더더기). */}
+                <Stack direction="row" spacing={1} alignItems="center" sx={{ minWidth: 0 }}>
+                    <Typography noWrap sx={{ fontSize: "16px", fontWeight: 700, color: "#111" }}>
+                        {rule.name || t("noNameParen")}
+                    </Typography>
+                    {(rule.mail_account_seq ?? 0) > 0 || accounts?.some((a) => a.scope === "shared") ? (
+                        <RuleScopeChip rule={rule} accounts={accounts} />
+                    ) : null}
+                </Stack>
                 <Typography sx={{ fontSize: "15px", color: "#111", mt: 0.25, wordBreak: "break-word" }}>
                     {summarizeConditions(rule)}
                 </Typography>
@@ -210,7 +244,7 @@ function RuleRow({
 }
 
 /** 규칙 목록(드래그로 순서 변경 → 서버 저장) */
-export function MailRulesList({ rules, folders, onEdit, onChanged }: MailRulesListProps) {
+export function MailRulesList({ rules, folders, accounts, onEdit, onChanged }: MailRulesListProps) {
     // 드래그 중 즉시 반영하려고 로컬 순서를 두고, 서버 목록이 바뀌면 다시 맞춘다
     const [ordered, setOrdered] = useState<MailRule[]>(rules);
     useEffect(() => setOrdered(rules), [rules]);
@@ -264,6 +298,7 @@ export function MailRulesList({ rules, folders, onEdit, onChanged }: MailRulesLi
                                 key={rule.seq}
                                 rule={rule}
                                 folders={folders}
+                                accounts={accounts}
                                 onEdit={() => onEdit(rule)}
                                 onChanged={onChanged}
                             />

@@ -431,6 +431,7 @@ export interface MailRuleActions {
 export interface MailRule {
     seq: number;
     account_seq: number;
+    mail_account_seq?: number;
     name: string;
     enabled: boolean;
     sort_order: number;
@@ -440,10 +441,11 @@ export interface MailRule {
     actions: MailRuleActions;
 }
 /** 규칙 요청 */
-export type MailRuleRequest = Partial<Pick<MailRule, "name" | "enabled" | "sort_order" | "match" | "stop_processing" | "conditions" | "actions">>;
+export type MailRuleRequest = Partial<Pick<MailRule, "mail_account_seq" | "name" | "enabled" | "sort_order" | "match" | "stop_processing" | "conditions" | "actions">>;
 /** 규칙 폼 */
 export interface MailRuleForm {
     seq: number;
+    mail_account_seq: number;
     name: string;
     enabled: boolean;
     match: "all" | "any";

@@ -156,6 +156,7 @@ export const defaultMailContactForm: MailContactForm = {
 /** 규칙 폼 기본값 */
 export const defaultMailRuleForm: MailRuleForm = {
     seq: 0,
+    mail_account_seq: 0,
     name: "",
     enabled: true,
     match: "all",

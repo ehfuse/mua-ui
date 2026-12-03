@@ -40,6 +40,7 @@ import type {
     MailLabel,
     MailRuleRequest,
     MailUserFolder,
+    MailAccount,
 } from "../../models/types";
 
 interface MailRuleFormDialogProps {
@@ -47,6 +48,7 @@ interface MailRuleFormDialogProps {
     rule: MailRule | null; // 수정 대상(null = 신규)
     prefill?: MailRuleFormPrefill | null; // 신규 미리 채움(우클릭 "규칙 만들기", hints=보낸 사람 후보)
     folders: MailUserFolder[]; // 사용자 메일함(이동 대상)
+    sharedAccounts?: MailAccount[]; // 공용 규칙을 걸 수 있는 공용 메일 계정(0.4.123) — 있으면 [규칙을 걸 메일] 칸이 선다
     labels?: MailLabel[]; // 붙일 수 있는 라벨(조직 · 개인) — 주지 않으면 라벨 칸을 두지 않는다(라벨을 끈 앱). 빈 목록이면 칸은 두고 [라벨 만들기]만
     onFoldersChanged?: () => void; // 이동 고르기에서 새 메일함을 만든 뒤(앱의 메일함 목록 다시 읽기)
     onLabelsChanged?: () => void; // 라벨 고르기에서 새 라벨을 만든 뒤(앱의 라벨 목록 다시 읽기)
@@ -72,6 +74,7 @@ const OP_OPTIONS: { value: MailRuleCondition["op"]; label: string }[] = [
 function toForm(rule: MailRule): MailRuleForm {
     return {
         seq: rule.seq,
+        mail_account_seq: rule.mail_account_seq ?? 0,
         name: rule.name ?? "",
         enabled: rule.enabled !== false,
         match: rule.match === "any" ? "any" : "all",
@@ -91,6 +94,7 @@ function toForm(rule: MailRule): MailRuleForm {
 /** 폼 → 요청 */
 function toRequest(values: MailRuleForm): MailRuleRequest {
     return {
+        mail_account_seq: values.mail_account_seq,
         name: values.name.trim(),
         enabled: values.enabled,
         match: values.match,
@@ -113,7 +117,7 @@ const NEW_FOLDER_VALUE = "__new_folder__";
 const NEW_LABEL_VALUE = "__new_label__";
 
 /** 규칙 폼 다이얼로그 */
-export function MailRuleFormDialog({ open, rule, prefill, folders: folderProp, labels: labelProp, onFoldersChanged, onLabelsChanged, onClose, onSaved }: MailRuleFormDialogProps) {
+export function MailRuleFormDialog({ open, rule, prefill, folders: folderProp, sharedAccounts = [], labels: labelProp, onFoldersChanged, onLabelsChanged, onClose, onSaved }: MailRuleFormDialogProps) {
     const isMobile = useIsMobile();
     // 기기 뒤로가기로 닫힌다 — 취소/← 도 같은 경로로 닫아 히스토리 칸을 소비한다.
     const { requestClose } = useDialogBackClose({ open, onClose, modalId: "mail-rule-form-dialog" });
@@ -274,6 +278,33 @@ export function MailRuleFormDialog({ open, rule, prefill, folders: folderProp, l
                         showTitle: true,
                         children: (
                             <Box sx={{ display: "grid", gap: 2, width: "100%" }}>
+                                {/* 규칙을 걸 메일(0.4.123 — 2026-12-03 사용자 지시 "공용 규칙 만들어") — 내 메일이면 개인 규칙(나만 보고 고친다),
+                                    공용 메일 계정을 고르면 그 계정으로 들어온 메일에 걸리는 공용 규칙(그 계정을 쓰는 사람 모두가 보고 고친다). 공용 계정이 없으면 칸을 두지 않는다. */}
+                                {sharedAccounts.length > 0 || values.mail_account_seq > 0 ? (
+                                    <TextField
+                                        select
+                                        label={t("ruleAppliesTo")}
+                                        fullWidth
+                                        value={values.mail_account_seq}
+                                        onChange={(e) => patch({ mail_account_seq: Number(e.target.value) || 0 })}
+                                        helperText={values.mail_account_seq > 0 ? t("ruleSharedHelp") : t("rulePersonalHelp")}
+                                        sx={INPUT_SX}
+                                    >
+                                        <MenuItem value={0} sx={{ fontSize: 15 }}>
+                                            {t("ruleMyMail")}
+                                        </MenuItem>
+                                        {sharedAccounts.map((account) => (
+                                            <MenuItem key={account.seq} value={account.seq} sx={{ fontSize: 15 }}>
+                                                {t("ruleSharedMail", { name: account.name ? `${account.name} <${account.email}>` : account.email })}
+                                            </MenuItem>
+                                        ))}
+                                        {values.mail_account_seq > 0 && !sharedAccounts.some((a) => a.seq === values.mail_account_seq) ? (
+                                            <MenuItem value={values.mail_account_seq} sx={{ fontSize: 15 }}>
+                                                {t("ruleSharedMail", { name: `#${values.mail_account_seq}` })}
+                                            </MenuItem>
+                                        ) : null}
+                                    </TextField>
+                                ) : null}
                                 <TextField
                                     label={t("ruleName")}
                                     fullWidth

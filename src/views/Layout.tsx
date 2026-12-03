@@ -762,8 +762,10 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
                 },
                 name: row.from_address ? t("ruleNameFromSender", { sender: row.from_name || row.from_address }) : "",
                 conditions: [],
+                // 공용 메일 계정에 온 메일이면 그 계정의 공용 규칙으로 시작한다(0.4.123) — 그 메일은 공용 규칙만 걸린다.
+                mail_account_seq: allAccounts.find((a) => a.seq === row.mail_account_seq && a.scope === "shared")?.seq ?? 0,
         });
-    }, []);
+    }, [allAccounts]);
     // ── 색상 라벨 달기 ─────────────────────────────────────────────
     // 머리 [라벨] 메뉴의 대상 = 체크한 메일. "새 라벨 만들기" 로 만든 라벨은 그때 대상 메일에 바로 단다(지메일과 같다).
     const [labelMenuAnchor, setLabelMenuAnchor] = useState<HTMLElement | null>(null);

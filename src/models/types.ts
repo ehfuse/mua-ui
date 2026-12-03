@@ -451,7 +451,8 @@ export interface MailRuleActions {
 /** 규칙 */
 export interface MailRule {
     seq: number; // seq
-    account_seq: number; // 소유자
+    account_seq: number; // 만든 사람(개인 규칙이면 주인)
+    mail_account_seq?: number; // 0 = 개인 규칙, 그 외 = 이 공용 메일 계정의 공용 규칙 — 그 계정을 쓰는 사람 모두가 보고 고친다(0.4.123)
     name: string; // 이름
     enabled: boolean; // 사용
     sort_order: number; // 순서
@@ -463,12 +464,13 @@ export interface MailRule {
 
 /** 규칙 요청 */
 export type MailRuleRequest = Partial<
-    Pick<MailRule, "name" | "enabled" | "sort_order" | "match" | "stop_processing" | "conditions" | "actions">
+    Pick<MailRule, "mail_account_seq" | "name" | "enabled" | "sort_order" | "match" | "stop_processing" | "conditions" | "actions">
 >;
 
 /** 규칙 폼 */
 export interface MailRuleForm {
     seq: number; // 0 = 신규
+    mail_account_seq: number; // 규칙을 걸 메일 — 0 = 내 메일(개인 규칙), 그 외 = 그 공용 메일 계정(공용 규칙)
     name: string; // 이름
     enabled: boolean; // 사용
     match: "all" | "any"; // 조건 결합
