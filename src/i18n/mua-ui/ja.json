@@ -335,6 +335,7 @@
     "ruleSavedApplied": "ルールを保存し、受信トレイの{{scanned}}件中{{affected}}件に適用しました。",
     "rulesNote": "ルールは新着メール受信時に上から順に適用されます(左のハンドルをドラッグして並び替え可能)。既存のメールには各ルールの▶(今すぐ適用)で適用できます。",
     "rulesTab": "ルール",
+    "folderRulesIn": "振り分けルール",
     "sameCredentials": "受信サーバーと同じユーザー名/パスワードを使用",
     "save": "保存",
     "saveAsDefaultSignature": "デフォルトの署名として保存",

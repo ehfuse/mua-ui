@@ -335,6 +335,7 @@
     "ruleSavedApplied": "Regel gespeichert und auf {{affected}} von {{scanned}} E-Mails im Posteingang angewendet.",
     "rulesNote": "Regeln werden beim Empfang neuer E-Mails von oben nach unten angewendet (Reihenfolge per Ziehen des linken Ziehpunkts ändern). Klicken Sie bei einer Regel auf ▶ (Jetzt anwenden), um sie auf vorhandene E-Mails anzuwenden.",
     "rulesTab": "Regeln",
+    "folderRulesIn": "Eingehende Regeln",
     "sameCredentials": "Gleiche Anmeldedaten wie für Posteingangsserver verwenden",
     "save": "Speichern",
     "saveAsDefaultSignature": "Als Standardsignatur speichern",

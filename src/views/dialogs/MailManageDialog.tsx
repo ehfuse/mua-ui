@@ -166,7 +166,7 @@ export function MailManageDialog({
                         id: "mail-manage-folders",
                         tabTitle: t("foldersTab"),
                         showTitle: false,
-                        children: <MailFoldersList folders={folders} onChanged={onFoldersChanged} />,
+                        children: <MailFoldersList folders={folders} onChanged={onFoldersChanged} rules={rules} onEditRule={onEditRule} />,
                     },
                     {
                         key: "rules" as MailManageTab,

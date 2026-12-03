@@ -20,6 +20,7 @@ import {
 } from "@mui/material";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteSweepOutlinedIcon from "@mui/icons-material/DeleteSweepOutlined";
+import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import { ConfirmDialog, ErrorAlert, SuccessAlert } from "@ehfuse/alerts";
 import { ClearTextField } from "@ehfuse/mui-form-controls";
 import { TaskIconPickerPopover } from "@ehfuse/taskbox";
@@ -31,7 +32,7 @@ import { useIsMobile } from "../../internal/useIsMobile";
 import { useDialogBackClose } from "../../internal/useDialogBackClose";
 import { MOBILE_FULL_WIDTH_ACTIONS_SX } from "../../internal/mobileActionsSx";
 import { useMuaCurrentTeamSeq, useMuaFormDialog, useMuaTeams } from "../../MuaProvider";
-import type { MailUserFolder } from "../../models/types";
+import type { MailRule, MailUserFolder } from "../../models/types";
 import { formatBytes } from "../../utils/format";
 
 /** 개인/공용 사각 칩 — 공용은 어느 팀 것인지 팀명으로 보여준다(이름을 못 받으면 "공용" 폴백). */
@@ -101,10 +102,15 @@ function FolderRow({
     folder,
     onEdit,
     onChanged,
+    rules = [],
+    onEditRule,
 }: {
     folder: MailUserFolder;
     onEdit: () => void;
     onChanged: () => void;
+    /** 이 메일함으로 옮기는 내 규칙(0.4.122) — 줄 아래 "들어오는 규칙" 으로 보이고 누르면 그 규칙 창. */
+    rules?: MailRule[];
+    onEditRule?: (rule: MailRule) => void;
 }) {
     const [busy, setBusy] = useState(false);
     const canManage = folder.can_manage !== false;
@@ -240,12 +246,67 @@ function FolderRow({
                     </span>
                 </Tooltip>
             </Stack>
+            {/* 들어오는 규칙(2026-12-03 사용자 지적 "메일함으로 들어오는 규칙을 볼 수 있는 방법이 없어") — 이름 아래 한 줄, 규칙 이름을 누르면 그 규칙 창. */}
+            {rules.length > 0 ? (
+                <Box
+                    sx={{
+                        gridColumn: "2 / -1",
+                        gridRow: isMobile ? 3 : 2,
+                        display: "flex",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                        columnGap: 1,
+                        rowGap: 0.5,
+                        fontSize: "13.5px",
+                        color: "#475569",
+                        mt: isMobile ? 0.5 : -0.75,
+                    }}
+                >
+                    <FilterAltOutlinedIcon sx={{ fontSize: 16 }} />
+                    <span>{t("folderRulesIn")}</span>
+                    {rules.map((rule) => (
+                        <Box
+                            key={rule.seq}
+                            component="button"
+                            type="button"
+                            onClick={() => onEditRule?.(rule)}
+                            disabled={!onEditRule}
+                            sx={{
+                                all: "unset",
+                                cursor: onEditRule ? "pointer" : "default",
+                                color: rule.enabled ? "primary.main" : "#94a3b8",
+                                textDecoration: rule.enabled ? "none" : "line-through",
+                                "&:hover": onEditRule ? { textDecoration: "underline" } : undefined,
+                            }}
+                        >
+                            {rule.name}
+                        </Box>
+                    ))}
+                </Box>
+            ) : null}
         </Box>
     );
 }
 
+/** 이 메일함으로 옮기는 규칙(순서대로). */
+function rulesInto(rules: MailRule[] | undefined, folderSeq: number): MailRule[] {
+    return (rules ?? [])
+        .filter((rule) => rule.actions?.move_to === "custom" && Number(rule.actions.mail_folder_seq) === folderSeq)
+        .sort((a, b) => a.sort_order - b.sort_order || a.seq - b.seq);
+}
+
 /** 메일함 목록(+ 행의 ✎ 로 여는 수정 창) */
-export function MailFoldersList({ folders, onChanged }: { folders: MailUserFolder[]; onChanged: () => void }) {
+export function MailFoldersList({
+    folders,
+    onChanged,
+    rules,
+    onEditRule,
+}: {
+    folders: MailUserFolder[];
+    onChanged: () => void;
+    rules?: MailRule[]; // 내 규칙 — 메일함마다 들어오는 규칙을 보인다(0.4.122)
+    onEditRule?: (rule: MailRule) => void;
+}) {
     const [editing, setEditing] = useState<MailUserFolder | null>(null);
     return (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, width: "100%" }}>
@@ -255,7 +316,7 @@ export function MailFoldersList({ folders, onChanged }: { folders: MailUserFolde
                 </Typography>
             ) : null}
             {folders.map((folder) => (
-                <FolderRow key={folder.seq} folder={folder} onEdit={() => setEditing(folder)} onChanged={onChanged} />
+                <FolderRow key={folder.seq} folder={folder} onEdit={() => setEditing(folder)} onChanged={onChanged} rules={rulesInto(rules, folder.seq)} onEditRule={onEditRule} />
             ))}
             <MailFolderFormDialog
                 open={Boolean(editing)}

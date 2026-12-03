@@ -335,6 +335,7 @@
     "ruleSavedApplied": "Regola salvata e applicata a {{affected}} su {{scanned}} messaggi in Posta in arrivo.",
     "rulesNote": "Le regole vengono eseguite dall'alto verso il basso all'arrivo dei nuovi messaggi (trascini la maniglia a sinistra per riordinare). Usi ▶ (Applica ora) su una regola per applicarla ai messaggi esistenti.",
     "rulesTab": "Regole",
+    "folderRulesIn": "Regole in entrata",
     "sameCredentials": "Usa le stesse credenziali del server di posta in arrivo",
     "save": "Salva",
     "saveAsDefaultSignature": "Salva come firma predefinita",

@@ -335,6 +335,7 @@
     "ruleSavedApplied": "Đã lưu quy tắc và áp dụng cho {{affected}} trên {{scanned}} thư trong hộp thư đến.",
     "rulesNote": "Các quy tắc được áp dụng lần lượt từ trên xuống dưới khi có thư mới (kéo tay cầm bên trái để đổi thứ tự). Nhấn ▶ (Áp dụng ngay) để áp dụng quy tắc cho thư hiện có.",
     "rulesTab": "Quy tắc",
+    "folderRulesIn": "Quy tắc chuyển vào",
     "sameCredentials": "Dùng cùng tên người dùng/mật khẩu với máy chủ nhận",
     "save": "Lưu",
     "saveAsDefaultSignature": "Lưu làm chữ ký mặc định",

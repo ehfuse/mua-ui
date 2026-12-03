@@ -335,6 +335,7 @@
     "ruleSavedApplied": "规则已保存，并已应用到收件箱 {{scanned}} 封邮件中的 {{affected}} 封。",
     "rulesNote": "接收新邮件时将自上而下依次应用规则（可拖动左侧手柄调整顺序）。现有邮件可通过各规则的 ▶（立即应用）进行应用。",
     "rulesTab": "规则",
+    "folderRulesIn": "转入规则",
     "sameCredentials": "使用与接收服务器相同的账号/密码",
     "save": "保存",
     "saveAsDefaultSignature": "设为默认签名",

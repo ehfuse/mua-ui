@@ -335,6 +335,7 @@
     "ruleSavedApplied": "Rule saved and applied to {{affected}} of {{scanned}} messages in the inbox.",
     "rulesNote": "Rules run from top to bottom when new mail arrives (drag the handle on the left to reorder). Use ▶ (Apply now) on a rule to apply it to existing mail.",
     "rulesTab": "Rules",
+    "folderRulesIn": "Incoming rules",
     "sameCredentials": "Use the same username/password as the incoming server",
     "save": "Save",
     "saveAsDefaultSignature": "Save as default signature",
