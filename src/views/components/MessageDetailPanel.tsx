@@ -891,6 +891,9 @@ export function MessageDetailPanel(props: MessageDetailPanelProps) {
                         pt: 1.5,
                         pb: hasAttachments || (hasRemoteImages && !showRemoteImages) ? 2 : 1,
                         ...(embedded ? {} : { position: "sticky", top: 0, zIndex: 1, bgcolor: "background.paper" }),
+                        // 머리 아래 구분선은 머리 칸의 테두리로 둔다 — 따로 Divider 로 두면 머리는 붙어 있고 선만 스크롤돼 사라졌다(2026-12-04).
+                        borderBottom: 1,
+                        borderColor: "divider",
                     }}
                 >
                     {/* [별표][제목] — 중요 토글은 제목 왼쪽. 버튼 높이를 제목 첫 줄 높이(27px)와 같게 두고 그 안에서
@@ -1193,7 +1196,6 @@ export function MessageDetailPanel(props: MessageDetailPanelProps) {
                         </Box>
                     ) : null}
                 </Box>
-                <Divider />
                 {/* 대화 띠(2026-10-20) — 같은 대화의 메일들(오래된 것부터). 보고 있는 메일을 칠하고, 다른 줄을 누르면 그 메일을 연다. */}
                 {thread.length > 1 && (
                     <MailHistoryTable
