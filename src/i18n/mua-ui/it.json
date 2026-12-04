@@ -158,7 +158,7 @@
     "folderInbox": "Posta in arrivo",
     "folderName": "Nome cartella",
     "folderNoteCompany": "Tocchi l'icona per scegliere forma e colore. Tutti i membri dell'azienda possono visualizzare una cartella condivisa e inserirvi messaggi; solo gli amministratori o chi l'ha creata possono modificarla o eliminarla.",
-    "folderNoteTeam": "Tocchi l'icona per scegliere forma e colore. Tutti i membri del team possono visualizzare una cartella condivisa e inserirvi messaggi; solo i proprietari/amministratori del team o chi l'ha creata possono modificarla o eliminarla.",
+    "folderNoteTeam": "Tocchi l'icona per scegliere forma e colore. Tutti i membri del team possono visualizzare una cartella condivisa e inserirvi messaggi; solo chi ha il permesso per le caselle condivise (proprietari/amministratori inclusi) può crearla, modificarla o eliminarla.",
     "folderSaveFailed": "Impossibile salvare la cartella.",
     "folderSaved": "Cartella salvata.",
     "folderScheduled": "Programmati",

@@ -158,7 +158,7 @@
     "folderInbox": "Posteingang",
     "folderName": "Ordnername",
     "folderNoteCompany": "Tippen Sie auf das Symbol, um Form und Farbe auszuwählen. Alle im Unternehmen können freigegebene Ordner einsehen und E-Mails darin ablegen; nur Admins oder die erstellende Person können sie bearbeiten oder löschen.",
-    "folderNoteTeam": "Tippen Sie auf das Symbol, um Form und Farbe auszuwählen. Alle im Team können freigegebene Ordner einsehen und E-Mails darin ablegen; nur Team-Inhaber/Admins oder die erstellende Person können sie bearbeiten oder löschen.",
+    "folderNoteTeam": "Tippen Sie auf das Symbol, um Form und Farbe auszuwählen. Alle im Team können freigegebene Ordner einsehen und E-Mails darin ablegen; erstellen, bearbeiten oder löschen können sie nur Personen mit der Berechtigung für freigegebene Postfächer (einschließlich Inhaber/Admins).",
     "folderSaveFailed": "Ordner konnte nicht gespeichert werden.",
     "folderSaved": "Ordner gespeichert.",
     "folderScheduled": "Geplant",

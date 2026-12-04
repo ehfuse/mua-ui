@@ -152,7 +152,7 @@
     "folderInbox": "Inbox",
     "folderName": "Folder name",
     "folderNoteCompany": "Tap the icon to choose its shape and color. Everyone in the company can see a shared folder and file mail into it; only admins or its creator can edit or delete it.",
-    "folderNoteTeam": "Tap the icon to choose its shape and color. Everyone on the team can see a shared folder and file mail into it; only team owners/admins or its creator can edit or delete it.",
+    "folderNoteTeam": "Tap the icon to choose its shape and color. Everyone on the team can see a shared folder and file mail into it; only people with the shared mailbox permission (including owners/admins) can create, edit or delete it.",
     "folderSaveFailed": "Couldn't save the folder.",
     "folderSaved": "Folder saved.",
     "folderScheduled": "Scheduled",

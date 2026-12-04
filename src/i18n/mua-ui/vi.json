@@ -158,7 +158,7 @@
     "folderInbox": "Hộp thư đến",
     "folderName": "Tên thư mục",
     "folderNoteCompany": "Nhấn vào biểu tượng để chọn hình dạng và màu sắc. Mọi người trong công ty đều có thể xem thư mục dùng chung và xếp thư vào đó; chỉ quản trị viên hoặc người tạo mới có thể chỉnh sửa hoặc xóa.",
-    "folderNoteTeam": "Nhấn vào biểu tượng để chọn hình dạng và màu sắc. Mọi thành viên trong nhóm đều có thể xem thư mục dùng chung và xếp thư vào đó; chỉ chủ sở hữu/quản trị viên nhóm hoặc người tạo mới có thể chỉnh sửa hoặc xóa.",
+    "folderNoteTeam": "Nhấn vào biểu tượng để chọn hình dạng và màu sắc. Mọi thành viên trong nhóm đều có thể xem thư mục dùng chung và xếp thư vào đó; chỉ người có quyền quản lý hộp thư dùng chung (bao gồm chủ sở hữu/quản trị viên) mới có thể tạo, chỉnh sửa hoặc xóa.",
     "folderSaveFailed": "Không thể lưu thư mục.",
     "folderSaved": "Đã lưu thư mục.",
     "folderScheduled": "Thư đã lên lịch",

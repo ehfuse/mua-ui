@@ -158,7 +158,7 @@
     "folderInbox": "Boîte de réception",
     "folderName": "Nom du dossier",
     "folderNoteCompany": "Appuyez sur l'icône pour choisir sa forme et sa couleur. Tous les membres de l'entreprise peuvent voir un dossier partagé et y classer des e-mails ; seuls les administrateurs ou son créateur peuvent le modifier ou le supprimer.",
-    "folderNoteTeam": "Appuyez sur l'icône pour choisir sa forme et sa couleur. Tous les membres de l'équipe peuvent voir un dossier partagé et y classer des e-mails ; seuls les propriétaires/administrateurs de l'équipe ou son créateur peuvent le modifier ou le supprimer.",
+    "folderNoteTeam": "Appuyez sur l'icône pour choisir sa forme et sa couleur. Tous les membres de l'équipe peuvent voir un dossier partagé et y classer des e-mails ; seules les personnes disposant de l'autorisation des boîtes partagées (propriétaires/administrateurs compris) peuvent le créer, le modifier ou le supprimer.",
     "folderSaveFailed": "Impossible d'enregistrer le dossier.",
     "folderSaved": "Dossier enregistré.",
     "folderScheduled": "Programmés",

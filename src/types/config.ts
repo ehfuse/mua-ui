@@ -121,6 +121,7 @@ export interface MuaTeamOption {
     seq: number; // 팀(account_group) seq
     name: string; // 팀 이름
     role?: string; // 이 팀에서의 내 역할(owner/manager/member) — 공용 계정 등록 가능 판정에 쓴다
+    canManageShared?: boolean; // 이 팀에서 공용 메일함을 만들고 고칠 권한(0.4.125) — false 면 메일함 창의 공용 스위치 · 팀 선택에서 뺀다. 안 주면 가진 것으로 본다(서버가 막는다)
 }
 
 /** 메일 UI 횡단 주입 설정이다(모두 선택 — 없으면 각 지점이 기본값으로 동작한다). */

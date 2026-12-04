@@ -104,6 +104,7 @@ export interface MuaTeamOption {
     seq: number;
     name: string;
     role?: string;
+    canManageShared?: boolean;
 }
 /** 메일 UI 횡단 주입 설정이다(모두 선택 — 없으면 각 지점이 기본값으로 동작한다). */
 export interface MuaConfig {

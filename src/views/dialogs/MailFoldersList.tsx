@@ -5,7 +5,7 @@ import { formDialogLocale, t } from "../../i18n";
  * 삭제하면 그 메일함의 메일은 받은편지함으로 돌아간다.
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
     Box,
     Button,
@@ -354,6 +354,10 @@ export function MailFolderFormDialog({
     const teams = useMuaTeams();
     const currentTeamSeq = useMuaCurrentTeamSeq();
     const [teamSeq, setTeamSeq] = useState(0);
+    // 공용 메일함을 만들 수 있는 팀(0.4.125) — 권한이 없는 팀은 고르지 못하고, 하나도 없으면 공용 스위치를 숨긴다.
+    // 팀이 없는 앱은 서버가 막는 대로 둔다. 이미 공용인 메일함은 스위치를 그대로 보인다(고칠 권한은 목록이 거른다).
+    const shareTeams = useMemo(() => teams.filter((team) => team.canManageShared !== false), [teams]);
+    const canShare = teams.length === 0 || shareTeams.length > 0 || folder?.scope === "shared";
     // 열릴 때 대상 값으로 초기화(신규는 비움)
     useEffect(() => {
         if (!open) return;
@@ -363,7 +367,7 @@ export function MailFolderFormDialog({
         setColor(folder?.color ?? "");
         setTeamSeq(
             Number(folder?.team_seq ?? 0) ||
-                (teams.some((t) => t.seq === currentTeamSeq) ? currentTeamSeq : (teams[0]?.seq ?? 0))
+                (shareTeams.some((t) => t.seq === currentTeamSeq) ? currentTeamSeq : (shareTeams[0]?.seq ?? 0))
         );
         // teams/currentTeamSeq 는 열림 시점 초기값 재료일 뿐이다 — 의존성에 넣으면 열림 중 재초기화된다.
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -451,7 +455,7 @@ export function MailFolderFormDialog({
                                 }}
                             />
                             {/* 모바일은 액션바가 좁아 공용 스위치를 본문(안내 위)에 둔다 — 액션바에는 버튼만 오른쪽으로. */}
-                            {isMobile ? (
+                            {isMobile && canShare ? (
                                 <FormControlLabel
                                     control={<Switch checked={shared} onChange={(_, v) => setShared(v)} />}
                                     label={t("sharedFolder")}
@@ -459,7 +463,7 @@ export function MailFolderFormDialog({
                                 />
                             ) : null}
                             {/* 어느 팀의 공용인지 — 팀 주입 앱에서 신규일 때만 고른다(만든 뒤에는 팀을 바꾸지 않는다). */}
-                            {shared && !isEdit && teams.length > 0 ? (
+                            {shared && !isEdit && shareTeams.length > 0 ? (
                                 <TextField
                                     select
                                     label={t("sharedTeam")}
@@ -468,7 +472,7 @@ export function MailFolderFormDialog({
                                     fullWidth
                                     slotProps={{ htmlInput: { style: { fontSize: 15 } } }}
                                 >
-                                    {teams.map((t) => (
+                                    {shareTeams.map((t) => (
                                         <MenuItem key={t.seq} value={t.seq}>
                                             {t.name}
                                         </MenuItem>
@@ -520,13 +524,13 @@ export function MailFolderFormDialog({
                           ),
                       }
                     : {
-                          left: (
+                          left: canShare ? (
                               <FormControlLabel
                                   control={<Switch checked={shared} onChange={(_, v) => setShared(v)} />}
                                   label={t("sharedFolder")}
                                   sx={{ ml: 0 }}
                               />
-                          ),
+                          ) : undefined,
                           right: (
                               <Stack direction="row" spacing={1}>
                                   <Button variant="outlined" onClick={requestClose} disabled={busy}>
