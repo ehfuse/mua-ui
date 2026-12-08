@@ -459,8 +459,11 @@ export function MessageDetailPanel(props: MessageDetailPanelProps) {
             setTranslating(false);
         }
     }, [detailSeq, translating, translation, showTranslation, toggleShowTranslation]);
+    // 본문을 내리면 붙박이 머리 아래 그림자(2026-12-08 사용자 지시 "스크롤되면 상단 고정 영역 아래 엘리베이션") — 맨 위에서는 선만.
+    const [scrolled, setScrolled] = useState(false);
     useEffect(() => {
         scrollRef.current?.scrollTo({ top: 0 });
+        setScrolled(false);
     }, [detailSeq]);
     // 수신확인을 켜고 보낸 메일이면 받는 사람별 기록을 읽는다 — 메일을 열 때마다 새로 읽어 그사이 열어 본 것이 보인다.
     const hasReceipts = Boolean(detail?.read_receipt);
@@ -880,7 +883,11 @@ export function MessageDetailPanel(props: MessageDetailPanelProps) {
                 onConfirm={runConfirmed}
             />
 
-            <Box ref={scrollRef} sx={embedded ? { minWidth: 0 } : { flex: 1, minHeight: 0, overflow: "auto" }}>
+            <Box
+                ref={scrollRef}
+                onScroll={embedded ? undefined : (event) => setScrolled(event.currentTarget.scrollTop > 0)}
+                sx={embedded ? { minWidth: 0 } : { flex: 1, minHeight: 0, overflow: "auto" }}
+            >
                 {/* 헤더 */}
                 {/* 첨부 칩이나 외부 이미지 차단 박스가 보일 때는 하단 여백을 좌우 여백(16px)과 같게.
                     분할·드로어(자체 스크롤)에서는 머리(제목·보낸 사람·첨부)를 위에 붙여 두고 본문만 스크롤한다(2026-10-16 —
@@ -890,7 +897,16 @@ export function MessageDetailPanel(props: MessageDetailPanelProps) {
                         px: 2,
                         pt: 1.5,
                         pb: hasAttachments || (hasRemoteImages && !showRemoteImages) ? 2 : 1,
-                        ...(embedded ? {} : { position: "sticky", top: 0, zIndex: 1, bgcolor: "background.paper" }),
+                        ...(embedded
+                            ? {}
+                            : {
+                                  position: "sticky",
+                                  top: 0,
+                                  zIndex: 1,
+                                  bgcolor: "background.paper",
+                                  boxShadow: scrolled ? "0 4px 8px -2px rgba(15, 23, 42, 0.16)" : "none",
+                                  transition: "box-shadow 150ms",
+                              }),
                         // 머리 아래 구분선은 머리 칸의 테두리로 둔다 — 따로 Divider 로 두면 머리는 붙어 있고 선만 스크롤돼 사라졌다(2026-12-04).
                         borderBottom: 1,
                         borderColor: "divider",
