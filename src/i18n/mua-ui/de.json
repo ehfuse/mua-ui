@@ -472,5 +472,6 @@
     "dateLast1Year": "Letztes Jahr",
     "dateFrom": "Von",
     "dateTo": "Bis",
-    "dateFilterClear": "Datumsfilter entfernen"
+    "dateFilterClear": "Datumsfilter entfernen",
+    "dateApply": "Anwenden"
 }

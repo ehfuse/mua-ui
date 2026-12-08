@@ -472,5 +472,6 @@
     "dateLast1Year": "Ultimo anno",
     "dateFrom": "Dal",
     "dateTo": "Al",
-    "dateFilterClear": "Rimuovi filtro data"
+    "dateFilterClear": "Rimuovi filtro data",
+    "dateApply": "Applica"
 }

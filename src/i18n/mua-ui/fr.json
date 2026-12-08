@@ -472,5 +472,6 @@
     "dateLast1Year": "Dernière année",
     "dateFrom": "Du",
     "dateTo": "Au",
-    "dateFilterClear": "Effacer le filtre de date"
+    "dateFilterClear": "Effacer le filtre de date",
+    "dateApply": "Appliquer"
 }

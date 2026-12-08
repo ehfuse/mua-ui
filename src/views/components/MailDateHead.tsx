@@ -4,6 +4,7 @@
  * 머리글을 누르면 표의 공용 머리 메뉴(VDT HeaderMenu)로 빠른 기간(오늘 · 최근 7일 · 1개월 · 3개월 · 1년)과 시작일 · 종료일 칸을 띄운다.
  * 걸려 있으면 머리글이 강조색 + 거르기 아이콘으로 선다 — 걸린 줄 모르고 "메일이 왜 없지" 하지 않게(업무함 머리 거르기와 같은 규칙).
  * 거르는 일은 서버가 한다(date_from · date_to) — 여기서는 로컬 날짜 "YYYY-MM-DD" 만 고른다.
+ * 시작일 · 종료일 칸은 메뉴를 닫을 때 한 번에 건다 — 값이 바뀌면 표가 머리 칸을 다시 그려 메뉴가 닫히므로, 칸마다 걸면 종료일을 못 넣는다.
  */
 
 import { useState, type KeyboardEvent, type MouseEvent } from "react";
@@ -42,6 +43,7 @@ function rangeText({ from, to }: MailDateRange): string {
 
 export function MailDateHead({ label, value, onChange }: MailDateHeadProps) {
     const [point, setPoint] = useState<{ left: number; top: number } | null>(null);
+    const [draft, setDraft] = useState<MailDateRange>(value);
     const active = Boolean(value.from || value.to);
     const today = new Date();
     const todayText = dayText(today);
@@ -53,8 +55,14 @@ export function MailDateHead({ label, value, onChange }: MailDateHeadProps) {
         onChange({ from, to });
     };
 
+    const closeWithDraft = () => {
+        setPoint(null);
+        if (draft.from !== value.from || draft.to !== value.to) pick(draft.from, draft.to);
+    };
+
     // 메뉴의 글자 찾기(타이핑 이동)가 날짜 칸 입력을 가로채지 않게.
     const stopKeys = (event: KeyboardEvent) => {
+        if (event.key === "Enter") closeWithDraft();
         if (event.key !== "Escape") event.stopPropagation();
     };
 
@@ -70,6 +78,7 @@ export function MailDateHead({ label, value, onChange }: MailDateHeadProps) {
                 onClick={(event: MouseEvent<HTMLElement>) => {
                     event.stopPropagation();
                     const cell = event.currentTarget.closest("th") ?? event.currentTarget;
+                    setDraft(value);
                     setPoint(headerMenuAnchor(cell, event.currentTarget.getBoundingClientRect().left));
                 }}
                 sx={{
@@ -93,7 +102,7 @@ export function MailDateHead({ label, value, onChange }: MailDateHeadProps) {
                 </Box>
                 <HeaderFilterIcon active={active} />
             </Box>
-            <HeaderMenu open={Boolean(point)} anchorPosition={point} onClose={() => setPoint(null)} minWidth={240}>
+            <HeaderMenu open={Boolean(point)} anchorPosition={point} onClose={closeWithDraft} minWidth={240}>
                 {PRESETS.map((preset) => (
                     <HeaderMenuItem
                         key={preset.key}
@@ -112,19 +121,20 @@ export function MailDateHead({ label, value, onChange }: MailDateHeadProps) {
                         type="date"
                         size="small"
                         label={t("dateFrom")}
-                        value={value.from}
-                        onChange={(event) => pick(event.target.value, value.to)}
-                        slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: value.to || undefined } }}
+                        value={draft.from}
+                        onChange={(event) => setDraft((d) => ({ ...d, from: event.target.value }))}
+                        slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: draft.to || undefined } }}
                     />
                     <TextField
                         type="date"
                         size="small"
                         label={t("dateTo")}
-                        value={value.to}
-                        onChange={(event) => pick(value.from, event.target.value)}
-                        slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: value.from || undefined } }}
+                        value={draft.to}
+                        onChange={(event) => setDraft((d) => ({ ...d, to: event.target.value }))}
+                        slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: draft.from || undefined } }}
                     />
                 </Box>
+                {draft.from !== value.from || draft.to !== value.to ? <HeaderMenuItem onClick={closeWithDraft}>{t("dateApply")}</HeaderMenuItem> : null}
                 {active ? <HeaderMenuDivider /> : null}
                 {active ? (
                     <HeaderMenuItem

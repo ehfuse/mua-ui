@@ -472,5 +472,6 @@
     "dateLast1Year": "過去1年",
     "dateFrom": "開始日",
     "dateTo": "終了日",
-    "dateFilterClear": "期間を解除"
+    "dateFilterClear": "期間を解除",
+    "dateApply": "期間を適用"
 }

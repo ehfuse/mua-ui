@@ -472,5 +472,6 @@
     "dateLast1Year": "最近1年",
     "dateFrom": "开始日期",
     "dateTo": "结束日期",
-    "dateFilterClear": "清除日期筛选"
+    "dateFilterClear": "清除日期筛选",
+    "dateApply": "应用"
 }

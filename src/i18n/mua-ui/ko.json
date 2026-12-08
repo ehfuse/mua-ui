@@ -472,5 +472,6 @@
     "dateLast1Year": "최근 1년",
     "dateFrom": "시작일",
     "dateTo": "종료일",
-    "dateFilterClear": "기간 풀기"
+    "dateFilterClear": "기간 풀기",
+    "dateApply": "기간 적용"
 }
