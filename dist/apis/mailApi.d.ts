@@ -21,6 +21,8 @@ export interface ListMessagesParams {
     label_seq?: number;
     label_seqs?: string;
     thread?: boolean;
+    date_from?: string;
+    date_to?: string;
 }
 /** 대화 안의 메일 한 통(본문 없이 머리만) — GET /messages/:seq/thread */
 export interface MailThreadItem {
