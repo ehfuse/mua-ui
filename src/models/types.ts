@@ -213,6 +213,12 @@ export interface MailFilters {
      * labelSeq 가 들어 있을 때만 쓴다(아니면 labelSeq 하나로 거른다).
      */
     labelGroup?: number[];
+    /**
+     * 일시 기간(0.4.128 — 목록 "일시" 머리 칸). 화면 로컬 날짜 "YYYY-MM-DD", 둘 다 그날을 넣는다. 빈 값(생략)이면 그쪽 끝은 열려 있다.
+     * 메일함 · 계정 · 목록 탭을 옮기면 검색과 함께 풀린다.
+     */
+    dateFrom?: string;
+    dateTo?: string;
 }
 
 /** 페이지 크기 */

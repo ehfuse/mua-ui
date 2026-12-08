@@ -463,5 +463,14 @@
     "me": "自分",
     "approvalLocked": "決裁中",
     "approvalSendFailed": "承認時に送信失敗",
-    "approvalLockedHint": "決裁に添付されたメールのため、決裁が終わるまで編集・送信できません。承認されるとこのまま送信されます。"
+    "approvalLockedHint": "決裁に添付されたメールのため、決裁が終わるまで編集・送信できません。承認されるとこのまま送信されます。",
+    "dateFilter": "日時で絞り込む",
+    "dateToday": "今日",
+    "dateLast7Days": "過去7日間",
+    "dateLast1Month": "過去1か月",
+    "dateLast3Months": "過去3か月",
+    "dateLast1Year": "過去1年",
+    "dateFrom": "開始日",
+    "dateTo": "終了日",
+    "dateFilterClear": "期間を解除"
 }

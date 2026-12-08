@@ -13,6 +13,7 @@ import LabelIcon from "@mui/icons-material/Label";
 import LabelOutlinedIcon from "@mui/icons-material/LabelOutlined";
 import type { MailLabel, MailMessageListItem } from "../../models/types";
 import { MailApprovalChip, MailLabelChips } from "../components/MailLabels";
+import { MailDateHead, type MailDateRange } from "../components/MailDateHead";
 import { formatCounterpart, formatMailListDate, scheduledPrefix, sendStateColor, sendStateLabel } from "../../utils/format";
 
 /** 복수 선택 상태(체크박스 컬럼) */
@@ -45,7 +46,9 @@ export function getMailColumns(
     // 행의 라벨 단추(0.3.159) — 주면 별표 옆에 라벨 아이콘을 두고 누르면 그 메일의 라벨 메뉴를 연다(지메일처럼 한 통에 바로 단다).
     onLabelClick?: (row: MailMessageListItem, anchorEl: HTMLElement) => void,
     // 상대 칸 머리글 — 보낸편지함 · 임시보관 · 예약 메일함은 칸에 받는 사람이 보이므로 "받는 사람"(2026-11-01 사용자 지시)
-    counterpartIsRecipient = false
+    counterpartIsRecipient = false,
+    // 일시 기간 거르기(0.4.128) — 주면 "일시" 머리글이 기간 메뉴를 연다.
+    dateFilter?: { value: MailDateRange; onChange: (range: MailDateRange) => void }
 ): DataColumn<MailMessageListItem>[] {
     return [
         {
@@ -195,7 +198,7 @@ export function getMailColumns(
         },
         {
             id: "date_time",
-            text: t("date"),
+            text: dateFilter ? <MailDateHead label={t("date")} value={dateFilter.value} onChange={dateFilter.onChange} /> : t("date"),
             width: 110,
             align: "right",
             style: { textAlign: "right" },

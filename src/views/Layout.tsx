@@ -146,7 +146,7 @@ function MobileListShell({
 
 /** 목록을 다시 읽을 거르기 열쇠 — 사용자 메일함 번호(mailFolderSeq)도 든다. */
 function filterKeyOf(filters: MailFilters): string {
-    return `${filters.mailAccountSeq}|${filters.folder}|${filters.mailFolderSeq}|${filters.search}|${filters.unreadOnly}|${filters.starredOnly}|${filters.labelSeq}|${(filters.labelGroup ?? []).join(",")}`;
+    return `${filters.mailAccountSeq}|${filters.folder}|${filters.mailFolderSeq}|${filters.search}|${filters.unreadOnly}|${filters.starredOnly}|${filters.labelSeq}|${(filters.labelGroup ?? []).join(",")}|${filters.dateFrom ?? ""}|${filters.dateTo ?? ""}`;
 }
 
 export default function MailLayout({ embedded }: MailLayoutProps = {}) {
@@ -1091,9 +1091,16 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
                           setRowLabelMenu({ position: { top: rect.bottom, left: rect.left }, row });
                       }
                     : undefined,
-                filters.folder === "sent" || isDraftFolder
+                filters.folder === "sent" || isDraftFolder,
+                {
+                    value: { from: filters.dateFrom ?? "", to: filters.dateTo ?? "" },
+                    onChange: (range) => state.actions.setFilters({ dateFrom: range.from, dateTo: range.to }),
+                }
             ),
         [
+            filters.dateFrom,
+            filters.dateTo,
+            state.actions,
             isDraftFolder,
             filters.folder,
             handleToggleStar,

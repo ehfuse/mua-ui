@@ -463,5 +463,14 @@
     "me": "Io",
     "approvalLocked": "In approvazione",
     "approvalSendFailed": "Non inviata all'approvazione",
-    "approvalLockedHint": "Questa email è allegata a un'approvazione e non può essere modificata né inviata fino al termine. Una volta approvata verrà inviata così com'è."
+    "approvalLockedHint": "Questa email è allegata a un'approvazione e non può essere modificata né inviata fino al termine. Una volta approvata verrà inviata così com'è.",
+    "dateFilter": "Filtra per data",
+    "dateToday": "Oggi",
+    "dateLast7Days": "Ultimi 7 giorni",
+    "dateLast1Month": "Ultimo mese",
+    "dateLast3Months": "Ultimi 3 mesi",
+    "dateLast1Year": "Ultimo anno",
+    "dateFrom": "Dal",
+    "dateTo": "Al",
+    "dateFilterClear": "Rimuovi filtro data"
 }

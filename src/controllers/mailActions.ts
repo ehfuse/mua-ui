@@ -39,7 +39,7 @@ let keptReadKey = "";
 
 /** 남겨 둔 읽은 메일이 어느 목록의 것인지 가리는 열쇠 — 같은 안 읽음 목록일 때만 다시 끼운다. */
 function keptKeyOf(filters: MailFilters): string {
-    return `${filters.mailAccountSeq}|${filters.folder}|${filters.mailFolderSeq}|${filters.search}|${filters.labelSeq}`;
+    return `${filters.mailAccountSeq}|${filters.folder}|${filters.mailFolderSeq}|${filters.search}|${filters.labelSeq}|${filters.dateFrom ?? ""}|${filters.dateTo ?? ""}`;
 }
 
 /** 안 읽음 목록에서 읽음이 된 줄을 적어 둔다. */
@@ -91,16 +91,19 @@ export const setFilters =
         const next = { ...current, ...patch };
         // 메일함 · 계정 · 목록 탭(전체 · 안 읽음 · 별표 · 라벨)을 옮기면 검색을 푼다(2026-10-30 — "카카오" 검색이 걸린 채 다른 메일함에 들어가
         // 새 메일이 안 보인다고 여겼다, 탭도 같게 사용자 지정). 지메일과 같다.
-        if (
-            !("search" in patch) &&
-            (current.folder !== next.folder ||
-                current.mailAccountSeq !== next.mailAccountSeq ||
-                current.mailFolderSeq !== next.mailFolderSeq ||
-                current.unreadOnly !== next.unreadOnly ||
-                current.starredOnly !== next.starredOnly ||
-                current.labelSeq !== next.labelSeq)
-        )
-            next.search = "";
+        const moved =
+            current.folder !== next.folder ||
+            current.mailAccountSeq !== next.mailAccountSeq ||
+            current.mailFolderSeq !== next.mailFolderSeq ||
+            current.unreadOnly !== next.unreadOnly ||
+            current.starredOnly !== next.starredOnly ||
+            current.labelSeq !== next.labelSeq;
+        if (!("search" in patch) && moved) next.search = "";
+        // 일시 기간도 같이 푼다 — 다른 메일함에서 걸린 줄 모르고 "메일이 없다" 고 여기지 않게.
+        if (!("dateFrom" in patch) && !("dateTo" in patch) && moved) {
+            next.dateFrom = "";
+            next.dateTo = "";
+        }
         const same =
             current.mailAccountSeq === next.mailAccountSeq &&
             current.folder === next.folder &&
@@ -108,7 +111,9 @@ export const setFilters =
             current.search === next.search &&
             current.unreadOnly === next.unreadOnly &&
             current.starredOnly === next.starredOnly &&
-            current.labelSeq === next.labelSeq;
+            current.labelSeq === next.labelSeq &&
+            (current.dateFrom ?? "") === (next.dateFrom ?? "") &&
+            (current.dateTo ?? "") === (next.dateTo ?? "");
         if (same) return;
         resetKeptReadMessages();
         context.setValue("filters", next);
@@ -150,7 +155,18 @@ export function listParamsOf(filters: MailFilters, page: number, limit: number):
                 : undefined,
         // 대화로 묶어 받는다(2026-10-20) — 같은 대화(답장 · 사본)는 한 줄, total 은 대화 수다.
         thread: true,
+        // 일시 기간 — 서버 date_time 은 UTC 라 고른 날의 로컬 0시(끝은 다음 날 0시)를 UTC 로 바꿔 보낸다.
+        date_from: filters.dateFrom ? localDayStartUtc(filters.dateFrom, 0) : undefined,
+        date_to: filters.dateTo ? localDayStartUtc(filters.dateTo, 1) : undefined,
     };
+}
+
+/** 로컬 날짜 "YYYY-MM-DD"(+ addDays 일)의 0시를 UTC "YYYY-MM-DD HH:mm:ss" 로. 잘못된 값이면 undefined. */
+function localDayStartUtc(day: string, addDays: number): string | undefined {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
+    if (!m) return undefined;
+    const date = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + addDays);
+    return date.toISOString().slice(0, 19).replace("T", " ");
 }
 
 /** 다시 채울 때 한 번에 받는 최대 쪽 수 — 서버 목록 limit 상한(200)을 넘지 않게. */
