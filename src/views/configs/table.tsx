@@ -12,7 +12,7 @@ import AttachFileIcon from "@mui/icons-material/AttachFile";
 import LabelIcon from "@mui/icons-material/Label";
 import LabelOutlinedIcon from "@mui/icons-material/LabelOutlined";
 import type { MailLabel, MailMessageListItem } from "../../models/types";
-import { MailApprovalChip, MailLabelChips } from "../components/MailLabels";
+import { MailApprovalChip, MailFolderChip, MailLabelChips } from "../components/MailLabels";
 import { MailDateHead, type MailDateRange } from "../components/MailDateHead";
 import { formatCounterpart, formatMailListDate, scheduledPrefix, sendStateColor, sendStateLabel } from "../../utils/format";
 
@@ -48,7 +48,9 @@ export function getMailColumns(
     // 상대 칸 머리글 — 보낸편지함 · 임시보관 · 예약 메일함은 칸에 받는 사람이 보이므로 "받는 사람"(2026-11-01 사용자 지시)
     counterpartIsRecipient = false,
     // 일시 기간 거르기(0.4.128) — 주면 "일시" 머리글이 기간 메뉴를 연다.
-    dateFilter?: { value: MailDateRange; onChange: (range: MailDateRange) => void }
+    dateFilter?: { value: MailDateRange; onChange: (range: MailDateRange) => void },
+    // 줄이 든 메일함 이름(0.4.131) — 받은편지함 검색은 사용자 메일함(「팝빌」 등)으로 옮긴 메일까지 찾으므로, 그 줄 제목 앞에 메일함 칩을 단다. null 이면 달지 않는다.
+    folderNameOf?: (row: MailMessageListItem) => string | null
 ): DataColumn<MailMessageListItem>[] {
     return [
         {
@@ -153,6 +155,7 @@ export function getMailColumns(
             render: (row) => (
                 <Box sx={{ minWidth: 0, display: "flex", alignItems: "baseline", gap: 1 }}>
                     {/* 색상 라벨 칩 — 지메일처럼 제목 앞. 칩이 많아도 제목 자리를 다 먹지 않게 칩마다 폭을 묶는다. */}
+                    {folderNameOf?.(row) ? <MailFolderChip name={folderNameOf(row) as string} maxWidth={showSnippet ? 120 : 90} /> : null}
                     <MailLabelChips seqs={row.label_seqs} labels={labels} maxWidth={showSnippet ? 120 : 90} />
                     <Typography
                         noWrap

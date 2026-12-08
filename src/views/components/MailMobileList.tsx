@@ -17,7 +17,7 @@ import { StarRoundedIcon } from "../../internal/icons";
 import { mfs } from "../../internal/mobileFontScale";
 import { MobileChip, MobileListLoadingSpinner, MobilePlainList } from "../../internal/mobileParts";
 import type { MailLabel, MailMessageListItem } from "../../models/types";
-import { MailApprovalChip, MailLabelChips } from "./MailLabels";
+import { MailApprovalChip, MailFolderChip, MailLabelChips } from "./MailLabels";
 import { formatCounterpart, formatMailListDate, scheduledPrefix, sendStateColor, sendStateLabel } from "../../utils/format";
 
 interface MailMobileListProps {
@@ -34,6 +34,8 @@ interface MailMobileListProps {
     bleed?: number;
     /** 색상 라벨(config.labels) — 있으면 제목 앞에 칩을 둔다. */
     labels?: MailLabel[];
+    /** 줄이 든 메일함 이름(0.4.131) — 받은편지함 검색 결과에서 사용자 메일함으로 옮긴 메일에 칩을 단다. */
+    folderNameOf?: (row: MailMessageListItem) => string | null;
 }
 
 /** 메일 모바일 카드 목록을 렌더링한다. */
@@ -48,6 +50,7 @@ export function MailMobileList({
     onToggleCheck,
     onRowContextMenu,
     bleed = 0,
+    folderNameOf,
 }: MailMobileListProps) {
     if (rows.length === 0) {
         return loading ? (
@@ -70,6 +73,7 @@ export function MailMobileList({
                     onToggleCheck={onToggleCheck}
                     onRowContextMenu={onRowContextMenu}
                     bleed={bleed}
+                    folderName={folderNameOf?.(row) ?? null}
                 />
             ))}
         </MobilePlainList>
@@ -86,6 +90,7 @@ export interface MailMobileRowProps {
     onToggleCheck: (seq: number) => void; // 체크박스 토글
     onRowContextMenu?: (row: MailMessageListItem, event: MouseEvent) => void; // 길게 누르기 메뉴
     bleed: number; // 화면 끝까지 쓰는 띠(본문 좌우 여백 px) — 0 이면 카드 모양
+    folderName?: string | null; // 든 메일함 이름(받은편지함 검색 결과) — 있으면 제목 앞에 칩
 }
 
 /** 메일 카드 한 줄 — 1줄 체크 · 별 · 상대 · 일시 / 2줄 제목(+첨부) / 3줄 미리보기 */
@@ -98,6 +103,7 @@ export function MailMobileRow({
     onToggleCheck,
     onRowContextMenu,
     bleed,
+    folderName,
 }: MailMobileRowProps) {
     // 길게 눌러 메뉴를 연 직후 손을 떼면 click 이 이어져 상세가 함께 열린다 — 그 한 번만 삼킨다.
     const suppressClickRef = useRef(false);
@@ -231,6 +237,7 @@ export function MailMobileRow({
                         {/* 색상 라벨 칩 — 제목 앞(넓은 화면 표와 같은 자리). 제목 줄과 함께 줄을 바꾼다. */}
                         {row.label_seqs && row.label_seqs.length > 0 && labels.length > 0 ? (
                             <Box component="span" sx={{ display: "inline-flex", flexWrap: "wrap", gap: 0.5, mr: 0.75, verticalAlign: "middle" }}>
+                                {folderName ? <MailFolderChip name={folderName} maxWidth={140} /> : null}
                                 <MailLabelChips seqs={row.label_seqs} labels={labels} maxWidth={140} />
                             </Box>
                         ) : null}

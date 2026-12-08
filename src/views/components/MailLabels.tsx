@@ -83,6 +83,37 @@ export function MailLabelChip({ label, maxWidth = 120 }: { label: MailLabel; max
 }
 
 /**
+ * 메일이 든 메일함 칩(0.4.131) — 받은편지함 검색 결과에서 사용자 메일함(「팝빌」 등)으로 옮겨 둔 메일을 가른다.
+ * 라벨 칩과 같은 모양(14px · 사각)에 테두리만 — 색 라벨과 헷갈리지 않게 바탕은 비운다.
+ */
+export function MailFolderChip({ name, maxWidth = 120 }: { name: string; maxWidth?: number }) {
+    return (
+        <Box
+            component="span"
+            title={name}
+            sx={{
+                display: "inline-block",
+                verticalAlign: "middle",
+                maxWidth,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+                px: 0.75,
+                borderRadius: "4px",
+                fontSize: "14px",
+                lineHeight: "18px",
+                fontWeight: 500,
+                border: "1px solid #cbd5e1",
+                color: "#475569",
+                flexShrink: 0,
+            }}
+        >
+            {name}
+        </Box>
+    );
+}
+
+/**
  * 결재에 실린 임시보관 메일의 상태 칩 — 결재 중(파랑) · 승인 때 못 보냄(빨강). 라벨 칩과 같은 모양(색 바탕 사각 칩, 14px)
  * (업무함 2026-11-29 사용자 지시 "결재중은 색상 사각칩으로" — 글자만 칠했더니 제목과 잘 갈리지 않았다).
  */

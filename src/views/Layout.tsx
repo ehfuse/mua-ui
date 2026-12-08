@@ -1070,6 +1070,14 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
         right: isMobile ? undefined : headerActions,
     });
 
+    /** 받은편지함 검색 결과 줄이 든 사용자 메일함 이름(0.4.131) — 서버가 사용자 메일함으로 옮긴 받은 메일까지 찾는다. 받은편지함 줄 · 다른 목록은 null. */
+    const folderNameOf = useMemo(
+        () =>
+            filters.search && filters.folder === "inbox"
+                ? (row: MailMessageListItem) => (row.folder === "custom" ? allFolders.find((f) => f.seq === row.mail_folder_seq)?.name ?? null : null)
+                : undefined,
+        [filters.search, filters.folder, allFolders]
+    );
     const columns = useMemo(
         () =>
             getMailColumns(
@@ -1095,11 +1103,14 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
                 {
                     value: { from: filters.dateFrom ?? "", to: filters.dateTo ?? "" },
                     onChange: (range) => state.actions.setFilters({ dateFrom: range.from, dateTo: range.to }),
-                }
+                },
+                // 받은편지함 검색은 사용자 메일함으로 옮긴 메일까지 찾는다 — 그 줄에 메일함 이름을 단다.
+                folderNameOf
             ),
         [
             filters.dateFrom,
             filters.dateTo,
+            folderNameOf,
             state.actions,
             isDraftFolder,
             filters.folder,
@@ -1573,6 +1584,7 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
                             onRowContextMenu={handleCardContextMenu}
                             bleed={edgeBleed}
                             labels={allLabels}
+                            folderNameOf={folderNameOf}
                         />
                         {/* 무한 스크롤 sentinel — 뷰포트(또는 다이얼로그 스크롤러)에 들어오면 다음 페이지 */}
                         {loadingMore ? <MobileListLoadingMoreSpinner /> : null}
