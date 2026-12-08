@@ -23,9 +23,11 @@ interface MailMobileListProps {
     bleed?: number;
     /** 색상 라벨(config.labels) — 있으면 제목 앞에 칩을 둔다. */
     labels?: MailLabel[];
+    /** 줄이 든 메일함 이름(0.4.131) — 받은편지함 검색 결과에서 사용자 메일함으로 옮긴 메일에 칩을 단다. */
+    folderNameOf?: (row: MailMessageListItem) => string | null;
 }
 /** 메일 모바일 카드 목록을 렌더링한다. */
-export declare function MailMobileList({ rows, loading, emptyMessage, onSelect, labels, onToggleStar, checkedSeqs, onToggleCheck, onRowContextMenu, bleed, }: MailMobileListProps): import("react").JSX.Element;
+export declare function MailMobileList({ rows, loading, emptyMessage, onSelect, labels, onToggleStar, checkedSeqs, onToggleCheck, onRowContextMenu, bleed, folderNameOf, }: MailMobileListProps): import("react").JSX.Element;
 /** 메일 카드 한 줄 속성 — 목록(MailMobileList)과 가상 목록(MailMobileOwnScroll)이 함께 쓴다(0.3.168) */
 export interface MailMobileRowProps {
     row: MailMessageListItem;
@@ -36,9 +38,10 @@ export interface MailMobileRowProps {
     onToggleCheck: (seq: number) => void;
     onRowContextMenu?: (row: MailMessageListItem, event: MouseEvent) => void;
     bleed: number;
+    folderName?: string | null;
 }
 /** 메일 카드 한 줄 — 1줄 체크 · 별 · 상대 · 일시 / 2줄 제목(+첨부) / 3줄 미리보기 */
-export declare function MailMobileRow({ row, labels, checked, onSelect, onToggleStar, onToggleCheck, onRowContextMenu, bleed, }: MailMobileRowProps): import("react").JSX.Element;
+export declare function MailMobileRow({ row, labels, checked, onSelect, onToggleStar, onToggleCheck, onRowContextMenu, bleed, folderName, }: MailMobileRowProps): import("react").JSX.Element;
 /** 대화 수(2026-10-20) — 묶은 줄이 두 통 이상이면 이름 옆에 흐리게 적는다(지메일 "보낸 사람 2" 와 같다). */
 export declare function ThreadCount({ row, fontSize }: {
     row: MailMessageListItem;

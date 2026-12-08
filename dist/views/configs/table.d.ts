@@ -13,4 +13,4 @@ export declare function getMailColumns(onToggleStar: (row: MailMessageListItem) 
 onLabelClick?: (row: MailMessageListItem, anchorEl: HTMLElement) => void, counterpartIsRecipient?: boolean, dateFilter?: {
     value: MailDateRange;
     onChange: (range: MailDateRange) => void;
-}): DataColumn<MailMessageListItem>[];
+}, folderNameOf?: (row: MailMessageListItem) => string | null): DataColumn<MailMessageListItem>[];
