@@ -464,14 +464,5 @@
     "approvalLocked": "En approbation",
     "approvalSendFailed": "Non envoyé à l'approbation",
     "approvalLockedHint": "Ce courriel est joint à une approbation : il ne peut être ni modifié ni envoyé avant la fin de l'approbation. Il sera envoyé tel quel une fois approuvé.",
-    "dateFilter": "Filtrer par date",
-    "dateToday": "Aujourd'hui",
-    "dateLast7Days": "7 derniers jours",
-    "dateLast1Month": "Dernier mois",
-    "dateLast3Months": "3 derniers mois",
-    "dateLast1Year": "Dernière année",
-    "dateFrom": "Du",
-    "dateTo": "Au",
-    "dateFilterClear": "Effacer le filtre de date",
-    "dateApply": "Appliquer"
+    "dateFilter": "Filtrer par date"
 }

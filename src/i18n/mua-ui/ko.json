@@ -464,14 +464,5 @@
     "approvalLocked": "결재 중",
     "approvalSendFailed": "승인 때 못 보냄",
     "approvalLockedHint": "결재에 실린 메일이라 결재가 끝날 때까지 고치거나 보낼 수 없습니다. 승인되면 이대로 보냅니다.",
-    "dateFilter": "일시 기간 거르기",
-    "dateToday": "오늘",
-    "dateLast7Days": "최근 7일",
-    "dateLast1Month": "최근 1개월",
-    "dateLast3Months": "최근 3개월",
-    "dateLast1Year": "최근 1년",
-    "dateFrom": "시작일",
-    "dateTo": "종료일",
-    "dateFilterClear": "기간 풀기",
-    "dateApply": "기간 적용"
+    "dateFilter": "일시 기간 거르기"
 }

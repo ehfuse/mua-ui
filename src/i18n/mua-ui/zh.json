@@ -464,14 +464,5 @@
     "approvalLocked": "审批中",
     "approvalSendFailed": "批准时未能发送",
     "approvalLockedHint": "此邮件已附在审批中，审批结束前无法编辑或发送。批准后将按原样发送。",
-    "dateFilter": "按日期筛选",
-    "dateToday": "今天",
-    "dateLast7Days": "最近7天",
-    "dateLast1Month": "最近1个月",
-    "dateLast3Months": "最近3个月",
-    "dateLast1Year": "最近1年",
-    "dateFrom": "开始日期",
-    "dateTo": "结束日期",
-    "dateFilterClear": "清除日期筛选",
-    "dateApply": "应用"
+    "dateFilter": "按日期筛选"
 }

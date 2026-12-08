@@ -464,14 +464,5 @@
     "approvalLocked": "In approval",
     "approvalSendFailed": "Not sent on approval",
     "approvalLockedHint": "This mail is attached to an approval, so it can't be edited or sent until the approval is finished. It will be sent as is once approved.",
-    "dateFilter": "Filter by date",
-    "dateToday": "Today",
-    "dateLast7Days": "Last 7 days",
-    "dateLast1Month": "Last month",
-    "dateLast3Months": "Last 3 months",
-    "dateLast1Year": "Last year",
-    "dateFrom": "From",
-    "dateTo": "To",
-    "dateFilterClear": "Clear date filter",
-    "dateApply": "Apply"
+    "dateFilter": "Filter by date"
 }

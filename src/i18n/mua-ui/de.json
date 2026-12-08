@@ -464,14 +464,5 @@
     "approvalLocked": "In Genehmigung",
     "approvalSendFailed": "Bei Genehmigung nicht gesendet",
     "approvalLockedHint": "Diese E-Mail ist einer Genehmigung beigefügt und kann bis zum Abschluss nicht bearbeitet oder gesendet werden. Nach der Genehmigung wird sie unverändert gesendet.",
-    "dateFilter": "Nach Datum filtern",
-    "dateToday": "Heute",
-    "dateLast7Days": "Letzte 7 Tage",
-    "dateLast1Month": "Letzter Monat",
-    "dateLast3Months": "Letzte 3 Monate",
-    "dateLast1Year": "Letztes Jahr",
-    "dateFrom": "Von",
-    "dateTo": "Bis",
-    "dateFilterClear": "Datumsfilter entfernen",
-    "dateApply": "Anwenden"
+    "dateFilter": "Nach Datum filtern"
 }

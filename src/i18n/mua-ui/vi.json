@@ -464,14 +464,5 @@
     "approvalLocked": "Đang phê duyệt",
     "approvalSendFailed": "Không gửi được khi phê duyệt",
     "approvalLockedHint": "Thư này được đính kèm vào phê duyệt nên không thể sửa hay gửi cho đến khi phê duyệt kết thúc. Khi được duyệt, thư sẽ được gửi nguyên trạng.",
-    "dateFilter": "Lọc theo ngày",
-    "dateToday": "Hôm nay",
-    "dateLast7Days": "7 ngày qua",
-    "dateLast1Month": "1 tháng qua",
-    "dateLast3Months": "3 tháng qua",
-    "dateLast1Year": "1 năm qua",
-    "dateFrom": "Từ ngày",
-    "dateTo": "Đến ngày",
-    "dateFilterClear": "Bỏ lọc ngày",
-    "dateApply": "Áp dụng"
+    "dateFilter": "Lọc theo ngày"
 }
