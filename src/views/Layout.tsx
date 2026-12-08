@@ -383,7 +383,9 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
         } else if (isInboxRoute) {
             state.actions.setFilters({ ...scopeReset, folder: "inbox", mailAccountSeq: 0 });
         } else if (routeUserFolderSeq > 0) {
-            state.actions.setFilters({ ...scopeReset, folder: "custom", mailFolderSeq: routeUserFolderSeq });
+            // 사용자 메일함(규칙 메일함)은 메일 계정에 묶이지 않는다 — 여러 계정의 메일이 함께 든다. 앞서 본 계정별 받은편지함의 계정을 이어 두면
+            // 그 계정 메일만 걸러져, 다른 계정 메일만 든 메일함이 "메일이 없습니다" 로 보였다(2026-12-08 — A·B·C·D 계정을 오가다 규칙 메일함에 들어가면 간헐적으로 빔).
+            state.actions.setFilters({ ...scopeReset, folder: "custom", mailFolderSeq: routeUserFolderSeq, mailAccountSeq: 0 });
         } else {
             state.actions.setFilters({ ...scopeReset, folder: routeFolder, mailFolderSeq: 0 });
         }
