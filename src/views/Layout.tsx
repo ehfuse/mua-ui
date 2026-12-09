@@ -218,6 +218,14 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
     const selectedSeq = state.useValue("selectedSeq") as number;
     const detail = state.useValue("detail") as MailMessageDetail | null;
     const loadingDetail = state.useValue("loadingDetail") as boolean;
+    // 목록에서 칠할 줄 — 대화 띠("이 대화 N통")에서 다른 메일을 열면 selectedSeq 가 목록에 없는 메일이 된다(대화로 묶인 목록은 대화마다 가장 최근 메일 한 줄).
+    // 그때는 같은 대화의 줄을 칠해, 지금 보는 메일이 어느 줄에 묶여 있는지 보이게 한다(2026-12-09 사용자 지적 "선택한 메일이 왜 목록에는 없지").
+    const listSelectedSeq = useMemo(() => {
+        if (!(selectedSeq > 0) || messages.some((row) => row.seq === selectedSeq)) return selectedSeq;
+        if (!thread.some((item) => item.seq === selectedSeq)) return selectedSeq;
+        const threadSeqs = new Set(thread.map((item) => item.seq));
+        return messages.find((row) => threadSeqs.has(row.seq))?.seq ?? selectedSeq;
+    }, [selectedSeq, messages, thread]);
     const syncingSeqs = state.useValue("syncingSeqs") as number[];
     const syncing = syncingSeqs.length > 0;
     const error = state.useValue("error") as string;
@@ -1656,11 +1664,11 @@ export default function MailLayout({ embedded }: MailLayoutProps = {}) {
         // 44(2026-11-03 사용자 지시 "row py 조금 줄이자") — 48 이면 한 화면에 들어오는 메일이 적었다. 위아래 2px 씩 줄였다.
         rowHeight: 44,
         loading: loadingList,
-        selectedRowId: selectedSeq || null,
+        selectedRowId: listSelectedSeq || null,
         selectedRowSx: { backgroundColor: "#dbeafe", boxShadow: "inset 3px 0 0 #3b82f6" },
         // 넓은 화면에서 열려 있는 메일을 다시 누르면 닫는다(0.4.26, 2026-10-30 사용자 지정) — 분할 · 드로어 모두. 폰은 누르면 늘 연다.
         onRowClick: (row: MailMessageListItem) =>
-            !isMobile && row.seq === (state.getValue("selectedSeq") as number) && (state.getValue("detail") || state.getValue("loadingDetail"))
+            !isMobile && row.seq === listSelectedSeq && (state.getValue("detail") || state.getValue("loadingDetail"))
                 ? state.actions.clearSelection()
                 : void state.actions.selectMessage(row.seq),
         emptyMessage,
